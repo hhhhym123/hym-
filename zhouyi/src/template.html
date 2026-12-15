@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0f14">
+<title>玄枢 · 周易术数命理</title>
+<meta name="description" content="玄枢命理：周易六十四卦、十翼、纳甲六爻与子平八字排盘，附六十四卦白话解与逐项解读。纯本地计算，文化展示用。">
+<meta property="og:title" content="玄枢 · 周易术数命理">
+<meta property="og:description" content="六十四卦、十翼、八字排盘与六爻占筮，附白话解卦，可离线打开，也可静态托管分享。">
+<meta property="og:type" content="website">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="seal" aria-hidden="true">玄</div>
+    <div class="brand">
+      <h1>玄枢</h1>
+      <p class="sub">周易 · 术数 · 命理</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="meta">观象玩辞 · 审时度势<br>本页为文化推演 · 不作现实决断</div>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="切换明暗主题">纸 / 夜</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="功能导航">
+    <button role="tab" data-tab="pan" aria-selected="true">八字排盘</button>
+    <button role="tab" data-tab="liu" aria-selected="false">六爻占筮</button>
+    <button role="tab" data-tab="dian" aria-selected="false">六十四卦</button>
+    <button role="tab" data-tab="shiyi" aria-selected="false">易传十翼</button>
+    <button role="tab" data-tab="about" aria-selected="false">源流与托管</button>
+  </nav>
+
+  <!-- 八字 -->
+  <section class="page on" id="page-pan" role="tabpanel">
+    <section class="card ruled">
+      <h2 class="sec">排盘 <small>子平八字 · 公农历皆可</small></h2>
+      <form id="pan-form" novalidate>
+        <div class="form-grid">
+          <div class="field wide">
+            <span class="lbl">历法</span>
+            <div class="seg" role="radiogroup" aria-label="历法">
+              <label><input type="radio" name="cal" id="cal-solar" checked><span>公历</span></label>
+              <label><input type="radio" name="cal" id="cal-lunar"><span>农历</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">闰月</span>
+            <label class="chk"><input type="checkbox" id="lp-leap" disabled> 闰月</label>
+          </div>
+          <div class="field">
+            <span class="lbl">性别</span>
+            <div class="seg" role="radiogroup" aria-label="性别">
+              <label><input type="radio" name="gender" id="g-male" checked><span>乾造（男）</span></label>
+              <label><input type="radio" name="gender" id="g-female"><span>坤造（女）</span></label>
+            </div>
+          </div>
+          <div class="field"><label for="in-y">年</label><input type="number" id="in-y" min="1" max="9999" value="1990"></div>
+          <div class="field"><label for="in-mo">月</label><input type="number" id="in-mo" min="1" max="12" value="1"></div>
+          <div class="field"><label for="in-d">日</label><input type="number" id="in-d" min="1" max="31" value="1"></div>
+          <div class="field"><label for="in-h">时</label><input type="number" id="in-h" min="0" max="23" value="0"></div>
+          <div class="field"><label for="in-mi">分</label><input type="number" id="in-mi" min="0" max="59" value="0"></div>
+          <div class="field wide"><label for="in-lon">经度（可选，填则换算真太阳时）</label><input type="text" id="in-lon" inputmode="decimal" placeholder="如 116.4 · 东经正、西经负"></div>
+          <div class="field"><span class="lbl">换日</span>
+            <div class="seg" role="radiogroup" aria-label="换日">
+              <label><input type="radio" name="sect" id="sect1" checked><span>子初</span></label>
+              <label><input type="radio" name="sect" id="sect2"><span>子正</span></label>
+            </div>
+          </div>
+          <div class="field"><span class="lbl">快捷</span><button type="button" class="btn ghost" id="btn-now" style="padding:6px 12px;font-size:14px">填入此刻</button></div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn">排盘</button>
+          <span class="hint">子初：23 点起即算次日；子正：过了 0 点才换日。经度换算含均时差近似式，精度到分钟。</span>
+        </div>
+        <div class="err" id="pan-err" role="alert"></div>
+      </form>
+    </section>
+    <div id="pan-out"></div>
+  </section>
+
+  <!-- 六爻 -->
+  <section class="page" id="page-liu" role="tabpanel">
+    <section class="card ruled">
+      <h2 class="sec">六爻占筮 <small>三枚铜钱，六掷成卦 · 一事一占</small></h2>
+      <p class="hint" id="liu-src"></p>
+      <p class="hint">起卦前先在心里把问题问清楚：一件事、一段时间、一个明确的对象，比如「这次面试能否顺利」「这笔合作能否谈成」。同一个问题只占一卦，卦不欺人，反复起卦只会越占越乱。</p>
+      <div class="form-grid" style="margin:12px 0 2px">
+        <div class="field">
+          <label for="q-topic">所问之事</label>
+          <select id="q-topic">
+            <option value="gen">综合（暂不限定）</option>
+            <option value="wealth">财运 · 营收生意</option>
+            <option value="career">事业 · 升迁名次</option>
+            <option value="study">学业 · 考试文书</option>
+            <option value="love">感情 · 婚恋关系</option>
+            <option value="health">健康 · 疾病调养</option>
+            <option value="travel">出行 · 走动搬迁</option>
+            <option value="other">其他人事 · 同辈竞争</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="yong-sel">用神（问事所主）</label>
+          <select id="yong-sel">
+            <option value="妻财">妻财</option>
+            <option value="官鬼">官鬼</option>
+            <option value="父母">父母</option>
+            <option value="兄弟">兄弟</option>
+            <option value="子孙">子孙</option>
+          </select>
+        </div>
+      </div>
+      <p class="yong-hint" id="yong-hint"></p>
+      <div class="coins" id="coins" aria-hidden="true">
+        <div class="coin"><span class="zi"></span></div>
+        <div class="coin"><span class="zi"></span></div>
+        <div class="coin"><span class="zi"></span></div>
+      </div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn" id="btn-toss">掷一次（一爻）</button>
+        <button class="btn ghost" id="btn-reset">重新起卦</button>
+      </div>
+      <p class="hint" id="liu-hint" role="status" style="text-align:center"></p>
+      <div class="yao-list" id="yao-list"></div>
+    </section>
+    <div id="liu-out"></div>
+  </section>
+
+  <!-- 卦典 -->
+  <section class="page" id="page-dian" role="tabpanel">
+    <section class="card ruled">
+      <h2 class="sec">六十四卦 <small>卦辞 · 彖 · 象 · 爻辞 · 小象</small></h2>
+      <div class="gua-tools">
+        <input type="text" id="gua-q" placeholder="搜卦名 / 卦序 / 卦辞，如 乾、1、未济" aria-label="搜索卦">
+      </div>
+      <div id="searchhit" class="searchhit"></div>
+      <div id="matrix" class="matrix-wrap" style="margin-top:14px"></div>
+    </section>
+    <div id="gua-detail"></div>
+  </section>
+
+  <!-- 十翼 -->
+  <section class="page" id="page-shiyi" role="tabpanel">
+    <section class="card ruled">
+      <h2 class="sec">易传十翼 <small>系辞 · 序卦 · 文言 · 说卦 · 杂卦</small></h2>
+      <div class="wing-tabs" id="wing-tabs">
+        <button class="on" data-wing="xici">系辞传</button>
+        <button data-wing="xugua">序卦传</button>
+        <button data-wing="wenyan">文言传</button>
+        <button data-wing="shuogua">说卦传</button>
+        <button data-wing="zagua">杂卦传</button>
+      </div>
+      <div class="wing-body" id="wing-body"></div>
+    </section>
+  </section>
+
+  <!-- 关于 -->
+  <section class="page" id="page-about" role="tabpanel">
+    <section class="card ruled">
+      <div class="bagua-strip" id="bagua-strip"></div>
+      <hr class="sep">
+      <div class="about" id="about-body"></div>
+    </section>
+  </section>
+
+  <footer style="margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--sans);font-size:11.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between">
+    <span>玄枢 · 周易术数命理 · 单文件离线版</span>
+    <span>历法数据：lunar-javascript（MIT）· 卦爻辞与十翼：@freizl/yijing（MIT）</span>
+  </footer>
+</div>
+
+<script>
+/*__LUNAR__*/
+</script>
+<script>
+/*__DATA__*/
+</script>
+<script>
+/*__CORE__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>

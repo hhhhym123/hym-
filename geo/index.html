@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>精神地貌 · 40 题人格测绘</title>
+<meta name="description" content="40 道题，画一张你现在的精神地形。5 条连续坐标，没有格子能装下你。">
+<meta property="og:title" content="你的人格，不止 16 个字母。">
+<meta property="og:description" content="40 道题，画一张你现在的精神地形。5 条连续坐标，没有格子能装下你。">
+<meta name="theme-color" content="#F6F0E4">
+<style>
+  :root{
+    --paper:#F6F0E4; --paper2:#FCF8F0; --card:#FFFCF6;
+    --ink:#211D18; --ink2:#4B4338; --muted:#857A68;
+    --red:#E4572E; --red-d:#C7431F; --ochre:#E8A33D; --yellow:#F2C14E;
+    --blue:#3F6C9E; --green:#5F8F63; --brown:#A9714B;
+    --soft:rgba(33,29,24,.16); --faint:rgba(33,29,24,.07);
+    --serif:"Noto Serif SC","STZhongsong","SimSun",serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    min-height:100svh; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 88% 6%, rgba(242,193,78,.32), transparent 42%),
+      radial-gradient(circle at 4% 92%, rgba(228,87,46,.10), transparent 46%),
+      radial-gradient(circle at 50% 45%, rgba(255,255,255,.35), transparent 60%);
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:radial-gradient(rgba(33,29,24,.055) 1px, transparent 1px);
+    background-size:5px 5px; opacity:.9;
+  }
+  #app{position:relative; z-index:1; min-height:100svh}
+
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:30;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px clamp(18px,4vw,44px);
+    background:linear-gradient(180deg, rgba(246,240,228,.94), rgba(246,240,228,0));
+    backdrop-filter:blur(6px);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--serif); font-weight:900; font-size:19px; letter-spacing:.06em; color:var(--ink); text-decoration:none}
+  .brand .compass{width:26px;height:26px;display:block}
+  .topmeta{font-size:12px; letter-spacing:.06em; color:var(--ink2); font-weight:500}
+  .topmeta b{color:var(--red); font-weight:700}
+
+  .screen{display:none; min-height:100svh}
+  .screen.active{display:block}
+  .wrap{width:min(1040px,100%); margin:0 auto; padding:0 clamp(20px,5vw,48px)}
+
+  /* ---------- landing ---------- */
+  #screen-landing.active{display:flex; flex-direction:column}
+  .hero{
+    flex:1; display:flex; align-items:center; gap:clamp(20px,4vw,56px);
+    padding-top:clamp(96px,13vh,140px); padding-bottom:clamp(30px,5vh,56px);
+  }
+  .hero-copy{flex:1 1 56%; min-width:0}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:12px; margin-bottom:clamp(18px,3vh,28px);
+    font-size:13px; letter-spacing:.04em; color:var(--ink2); font-weight:500;
+  }
+  .eyebrow::before{content:""; width:34px; height:3px; background:var(--red); border-radius:2px}
+  h1{
+    font-family:var(--serif); font-weight:900;
+    font-size:clamp(36px,5.2vw,66px); line-height:1.12; letter-spacing:.005em;
+  }
+  h1 mark{
+    background:linear-gradient(180deg, transparent 56%, var(--yellow) 56%, var(--yellow) 94%, transparent 94%);
+    color:var(--red); padding:0 .08em; margin:0 -.02em; white-space:nowrap;
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+  }
+  .sub{
+    margin-top:clamp(20px,3.2vh,30px); font-size:clamp(16px,1.9vw,20px);
+    line-height:1.75; color:var(--ink2); max-width:34ch;
+  }
+  .sub b{color:var(--ink); font-weight:700}
+  .cta-row{display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:clamp(26px,4.5vh,42px)}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    height:54px; padding:0 28px; border-radius:12px; border:2px solid var(--ink);
+    cursor:pointer; font-family:var(--sans); font-size:16px; font-weight:700; letter-spacing:.02em;
+    background:var(--red); color:#FFF9F0;
+    box-shadow:4px 4px 0 var(--ink);
+    transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); background:var(--red-d)}
+  .btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink)}
+  .btn .arr{display:inline-block; transition:transform .2s}
+  .btn:hover .arr{transform:translateX(3px)}
+  .btn.ghost{background:var(--card); color:var(--ink)}
+  .btn.ghost:hover{background:#fff}
+  .hero-meta{font-size:12.5px; color:var(--muted); line-height:1.8; letter-spacing:.01em}
+  .hero-meta b{color:var(--ink); font-weight:700}
+  .hero-art{flex:1 1 40%; max-width:460px; min-width:0; margin-left:auto}
+  .hero-art svg{width:100%; height:auto; display:block; transform:rotate(1.5deg)}
+  .hero-art .float{animation:bob 6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .dims{padding:clamp(26px,5vh,48px) 0 0; border-top:2px solid var(--ink)}
+  .dims-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:clamp(14px,2.4vh,24px)}
+  .dims-head h2{font-family:var(--serif); font-size:clamp(21px,2.6vw,28px); font-weight:900}
+  .dims-head p{font-size:13px; color:var(--muted)}
+  .dim-list{list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(24px,4vw,56px)}
+  .dim-list li{display:flex; gap:16px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--soft)}
+  .dim-list .num{font-family:var(--serif); font-size:13px; font-weight:700; color:var(--red); padding-top:4px; min-width:22px; letter-spacing:.04em}
+  .dim-list h3{font-family:var(--serif); font-size:18px; font-weight:900; margin-bottom:3px}
+  .dim-list p{font-size:13.5px; color:var(--ink2); line-height:1.65}
+  .dim-list li:last-child{grid-column:span 2}
+
+  .contrast{
+    display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,3vw,28px);
+    margin:clamp(28px,5vh,46px) 0 0;
+  }
+  .contrast .paper-card{background:var(--card); border:2px solid var(--ink); border-radius:14px; padding:18px 20px; box-shadow:4px 4px 0 rgba(33,29,24,.92)}
+  .contrast .paper-card.red{background:#FBEDE5; transform:rotate(-.5deg)}
+  .contrast .paper-card.yellow{background:#FCF3D8; transform:rotate(.6deg)}
+  .contrast .paper-card h3{font-family:var(--serif); font-size:15px; font-weight:900; margin-bottom:7px; display:flex; align-items:center; gap:8px}
+  .contrast .paper-card h3 i{width:9px;height:9px;border-radius:50%;display:block;background:var(--red);flex:0 0 9px}
+  .contrast .paper-card.yellow h3 i{background:var(--ochre)}
+  .contrast .paper-card p{font-size:13.5px; line-height:1.8; color:var(--ink2)}
+  .foot{margin:clamp(30px,5vh,48px) 0 clamp(26px,4vh,40px); padding-top:18px; border-top:1px solid var(--soft); font-size:12px; line-height:1.85; color:var(--muted)}
+  .foot b{color:var(--ink2); font-weight:600}
+
+  /* ---------- quiz ---------- */
+  #screen-quiz.active{display:flex; flex-direction:column}
+  .quiz-shell{
+    flex:1; display:flex; flex-direction:column; justify-content:center;
+    width:min(760px,100%); margin:0 auto;
+    padding:clamp(92px,13vh,120px) clamp(20px,5vw,32px) clamp(30px,5vh,52px);
+  }
+  .quiz-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:10px}
+  .q-count{font-family:var(--serif); font-size:15px; font-weight:700; color:var(--ink); letter-spacing:.02em}
+  .q-count #qNum{font-size:26px; color:var(--red); font-weight:900}
+  .q-count .of{font-size:13px; color:var(--muted); margin-left:5px; font-weight:500}
+  .q-pct{font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:.04em}
+  .progress{height:6px; border-radius:6px; background:rgba(33,29,24,.1); overflow:hidden; border:1px solid var(--soft)}
+  .progress i{display:block; height:100%; width:0; background:var(--red); border-radius:6px; transition:width .4s cubic-bezier(.2,.8,.2,1)}
+  .q-tag{font-size:12px; letter-spacing:.14em; color:var(--red); font-weight:600; margin:clamp(32px,6vh,54px) 0 12px}
+  .q-text{
+    font-family:var(--serif); font-weight:700; font-size:clamp(24px,3.6vw,34px);
+    line-height:1.5; color:var(--ink); min-height:2.9em;
+  }
+  .q-hint{font-size:12.5px; color:var(--muted); margin-top:12px}
+  .options{display:flex; flex-direction:column; gap:10px; margin-top:clamp(24px,4vh,36px)}
+  .opt{
+    display:flex; align-items:center; gap:14px; width:100%; text-align:left;
+    padding:14px 16px; border-radius:12px; cursor:pointer;
+    background:var(--card); border:2px solid var(--soft); color:var(--ink);
+    font-family:var(--sans); font-size:15.5px; font-weight:500;
+    transition:background .15s, border-color .15s, transform .15s, box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .opt:hover{background:#fff; border-color:var(--ink); transform:translateY(-1px); box-shadow:3px 3px 0 var(--ink)}
+  .opt .num{
+    width:28px; height:28px; flex:0 0 28px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:700; color:var(--ink2);
+    border:1.5px solid var(--soft); background:var(--paper);
+    transition:all .15s; font-variant-numeric:tabular-nums;
+  }
+  .opt:hover .num{border-color:var(--ink); background:var(--yellow)}
+  .opt.sel{background:#FBEDE5; border-color:var(--ink); box-shadow:3px 3px 0 var(--ink); color:var(--ink)}
+  .opt.sel .num{background:var(--red); color:#FFF9F0; border-color:var(--red)}
+  .quiz-nav{display:flex; align-items:center; justify-content:space-between; margin-top:24px; gap:12px}
+  .link-btn{
+    background:none; border:0; color:var(--ink2); font-family:var(--sans); font-size:13px;
+    cursor:pointer; padding:8px 2px; letter-spacing:.02em; transition:color .15s, opacity .15s;
+  }
+  .link-btn:hover{color:var(--red)}
+  .link-btn:disabled{opacity:.3; cursor:default}
+  .dot-row{display:flex; gap:4px; flex-wrap:nowrap; overflow:hidden; max-width:54vw; justify-content:center}
+  .dot-row i{width:5px; height:5px; border-radius:50%; background:rgba(33,29,24,.16); transition:background .25s, transform .25s; flex:0 0 5px}
+  .dot-row i.on{background:var(--red); transform:scale(1.3)}
+
+  /* ---------- result ---------- */
+  .res-shell{width:min(900px,100%); margin:0 auto; padding:clamp(92px,12vh,116px) clamp(20px,5vw,32px) 64px}
+  .res-top{display:flex; align-items:flex-start; justify-content:space-between; gap:14px}
+  .res-eyebrow{font-size:12px; letter-spacing:.16em; color:var(--red); font-weight:600; margin-bottom:12px}
+  .res-name{
+    font-family:var(--serif); font-weight:900; font-size:clamp(44px,7.4vw,82px); line-height:1.05; color:var(--ink);
+  }
+  .res-name em{font-style:normal; color:var(--red)}
+  .res-line{font-family:var(--serif); font-size:clamp(17px,2.2vw,22px); line-height:1.7; color:var(--ink2); margin-top:14px; max-width:36ch; font-weight:500}
+  .res-match{margin-top:16px; font-size:13px; color:var(--ink2); line-height:1.8}
+  .res-match b{color:var(--ink); font-weight:700; margin-right:2px}
+  .res-match .sim{color:var(--red); font-weight:700}
+  .res-top .again{flex:0 0 auto}
+  .res-map{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:clamp(18px,4vw,40px); align-items:center;
+    margin-top:clamp(22px,4vh,34px); padding:clamp(18px,3vh,28px) 0;
+    border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+  }
+  .topo-wrap{width:100%; max-width:390px; margin:0 auto}
+  .topo-wrap svg{width:100%; height:auto; display:block; overflow:visible}
+  .bars{display:flex; flex-direction:column; gap:14px}
+  .bar-head{display:flex; align-items:baseline; gap:8px; margin-bottom:5px}
+  .bar-head .nm{font-family:var(--serif); font-size:15px; font-weight:700; color:var(--ink)}
+  .bar-head .lvl{font-size:11px; color:var(--ink2); background:var(--paper); border:1px solid var(--soft); border-radius:20px; padding:1px 8px}
+  .bar-head .val{margin-left:auto; font-family:var(--serif); font-size:18px; font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums}
+  .bar-track{height:8px; border-radius:6px; background:rgba(33,29,24,.1); overflow:hidden; border:1px solid var(--soft)}
+  .bar-track i{display:block; height:100%; border-radius:6px; width:0; transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .bar-note{font-size:12px; line-height:1.65; color:var(--ink2); margin-top:5px}
+  .res-panel{margin-top:clamp(24px,4vh,36px)}
+  .res-panel > h3, .res-duo h3{
+    font-family:var(--serif); font-size:17px; font-weight:900; color:var(--ink);
+    display:flex; align-items:center; gap:9px; margin-bottom:10px;
+  }
+  .res-panel > h3::before, .res-duo h3::before{content:""; width:8px; height:8px; background:var(--red); border-radius:2px; transform:rotate(45deg); flex:0 0 8px}
+  .res-panel p{font-size:15px; line-height:1.95; color:var(--ink2); max-width:64ch}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2.4vw,26px); margin-top:16px}
+  .about-grid .mini{background:var(--card); border:1.5px solid var(--soft); border-radius:12px; padding:14px 16px}
+  .about-grid .mini h4{font-size:12px; letter-spacing:.08em; color:var(--red); font-weight:700; margin-bottom:6px}
+  .about-grid .mini p{font-size:13.5px; line-height:1.8}
+  .dd-list{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .dd{background:var(--card); border:1.5px solid var(--soft); border-radius:12px; padding:14px 16px}
+  .dd-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:8px}
+  .dd-head .name{font-family:var(--serif); font-size:15px; font-weight:900}
+  .dd-head .name em{font-style:normal; font-size:11px; font-weight:500; color:var(--muted); margin-left:6px}
+  .dd-head .v{font-family:var(--serif); font-weight:900; font-size:16px; color:var(--red)}
+  .dd p{font-size:12.5px; line-height:1.75; color:var(--ink2); margin:0}
+  .dd p b{color:var(--ink); font-weight:700}
+  .dd p + p{margin-top:4px}
+  .res-duo{display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2.6vw,26px); margin-top:clamp(24px,4vh,36px)}
+  .res-duo .paper-card{border:2px solid var(--ink); border-radius:14px; padding:16px 18px; box-shadow:4px 4px 0 rgba(33,29,24,.92)}
+  .res-duo .paper-card.warn{background:#FBEDE5}
+  .res-duo .paper-card.tip{background:#FCF3D8}
+  .res-duo h3{margin-bottom:8px; font-size:15px}
+  .res-duo h3::before{background:var(--ink)}
+  .res-duo p{font-size:13.5px; line-height:1.85; color:var(--ink2)}
+  .res-seen{margin-top:14px; font-size:13px; color:var(--ink2); line-height:1.8}
+  .res-seen b{color:var(--red); font-weight:700}
+  .res-chips{display:flex; flex-wrap:wrap; gap:8px}
+  .res-chips .chip{font-size:11.5px; letter-spacing:.04em; padding:5px 11px; border-radius:999px; border:1.5px solid var(--soft); color:var(--ink2); background:var(--card)}
+  .res-top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:16px}
+  .map-card{background:var(--card); border:2px solid var(--ink); border-radius:16px; padding:14px 14px 8px; box-shadow:5px 5px 0 rgba(33,29,24,.92); max-width:430px; width:100%; margin:0 auto; transform:rotate(-.5deg)}
+  .map-cap{font-family:var(--serif); font-size:13px; font-weight:900; letter-spacing:.06em; color:var(--ink2); padding:2px 4px 0}
+  .res-block{margin-top:clamp(24px,4vh,36px)}
+  .res-block > h3{font-family:var(--serif); font-size:17px; font-weight:900; color:var(--ink); display:flex; align-items:center; gap:9px; margin-bottom:10px}
+  .res-block > h3::before{content:""; width:8px; height:8px; background:var(--red); border-radius:2px; transform:rotate(45deg); flex:0 0 8px}
+  .res-block > p{font-size:15px; line-height:1.95; color:var(--ink2); max-width:64ch}
+  .two-mini{display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2.4vw,26px); margin-top:16px}
+  .two-mini .mini{background:var(--card); border:1.5px solid var(--soft); border-radius:12px; padding:14px 16px}
+  .two-mini .mini h4{font-size:12px; letter-spacing:.08em; color:var(--red); font-weight:700; margin-bottom:6px}
+  .two-mini .mini p{font-size:13.5px; line-height:1.8; color:var(--ink2)}
+  .dim-scenes{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .scene{background:var(--card); border:1.5px solid var(--soft); border-radius:12px; padding:14px 16px}
+  .scene-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:8px; padding-bottom:7px; border-bottom:1px dashed var(--soft)}
+  .scene-head b{font-family:var(--serif); font-size:15px; font-weight:900; color:var(--ink)}
+  .scene-head span{font-size:11px; color:var(--muted)}
+  .scene p{font-size:12.5px; line-height:1.75; color:var(--ink2); margin:0}
+  .scene p + p{margin-top:4px}
+  .s-tag{display:inline-block; font-size:10px; font-weight:700; color:var(--ink2); background:var(--paper); border:1px solid var(--soft); border-radius:4px; padding:0 5px; margin-right:6px; vertical-align:1px}
+  .res-duo .paper-card h4{font-family:var(--serif); font-size:15px; font-weight:900; color:var(--ink); margin-bottom:8px}
+  .res-near{margin-top:20px; font-size:12.5px; color:var(--muted); line-height:1.8}
+  .res-near b{color:var(--ink2); font-weight:600}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:clamp(24px,4vh,34px)}
+  .actions .btn{height:48px; padding:0 20px; font-size:14px}
+  .res-note{margin-top:24px; font-size:11.5px; line-height:1.85; color:var(--muted); max-width:66ch}
+
+  .toast{
+    position:fixed; left:50%; bottom:30px; transform:translate(-50%,16px); z-index:60;
+    background:var(--ink); color:#FFF9F0; font-size:13px; padding:11px 18px; border-radius:10px;
+    opacity:0; pointer-events:none; transition:opacity .25s, transform .25s;
+    box-shadow:4px 4px 0 rgba(33,29,24,.35); max-width:calc(100vw - 40px); text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:820px){
+    .hero{flex-direction:column; align-items:stretch; padding-top:100px; padding-bottom:26px; gap:18px}
+    .hero-copy{flex:0 0 auto}
+    .hero-art{flex:0 0 auto; max-width:300px; margin:0 auto; order:-1}
+    .dim-list{grid-template-columns:1fr}
+    .dim-list li:last-child{grid-column:auto}
+    .contrast{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .topbar{padding:13px 18px}
+    .topmeta{display:none}
+    .res-map{grid-template-columns:1fr; gap:16px}
+    .topo-wrap{max-width:310px}
+    .about-grid, .dd-list, .res-duo, .two-mini, .dim-scenes{grid-template-columns:1fr}
+    .res-top .again{display:none}
+    .opt{padding:13px 14px; font-size:15px}
+    .actions .btn{flex:1 1 auto}
+    .hero-art{max-width:250px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#" id="brandLink" aria-label="精神地貌 首页">
+    <svg class="compass" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="14" cy="14" r="11.5" stroke="#211D18" stroke-width="2"/>
+      <path d="M14 3.5 L16.6 12 L25 14 L16.6 16 L14 24.5 L11.4 16 L3 14 L11.4 12 Z" fill="#E4572E" stroke="#211D18" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="14" cy="14" r="2" fill="#FFF9F0" stroke="#211D18" stroke-width="1.2"/>
+    </svg>
+    精神地貌
+  </a>
+  <div class="topmeta"><b>40</b> 道题 · 约 3 分钟</div>
+</header>
+
+<main id="app">
+
+  <!-- ============ LANDING ============ -->
+  <section id="screen-landing" class="screen active">
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <div class="eyebrow">一份关于你如何思考、如何生活的自测</div>
+        <h1>你的人格，<br>不止 <mark>16 个字母</mark>。</h1>
+        <p class="sub">40 道题，画一张你现在的<b>精神地形</b>。<br>5 条连续坐标，没有格子能装下你。</p>
+        <div class="cta-row">
+          <button class="btn" id="startBtn" type="button">开始测绘 <span class="arr">→</span></button>
+          <div class="hero-meta"><b>40 题</b> · 约 3 分钟<br>不登录 · 结果只留在你本机</div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 560 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+          </defs>
+          <circle cx="286" cy="290" r="226" fill="#FBE7C6"/>
+          <g filter="url(#wobble)">
+            <!-- sun -->
+            <g transform="translate(452,112)">
+              <circle cx="0" cy="0" r="26" fill="#F2C14E" stroke="#211D18" stroke-width="3"/>
+              <g stroke="#211D18" stroke-width="3" stroke-linecap="round">
+                <path d="M0 -42 V-52"/><path d="M36 -30 L43 -37"/><path d="M42 0 H53"/><path d="M30 30 L37 37"/>
+                <path d="M-36 -30 L-43 -37"/><path d="M-42 0 H-53"/>
+              </g>
+            </g>
+            <!-- cloud -->
+            <g transform="translate(86,150)" fill="#FFFBF2" stroke="#211D18" stroke-width="3" stroke-linejoin="round">
+              <path d="M2 26 C -8 26, -12 14, -2 10 C -2 -2, 14 -6, 22 2 C 28 -6, 44 -4, 46 8 C 58 8, 60 24, 48 26 Z"/>
+            </g>
+            <!-- contour rings -->
+            <g stroke="#211D18" stroke-opacity=".26" stroke-width="2.5" fill="none">
+              <path d="M66 320 C 54 208, 156 106, 288 96 C 416 86, 502 180, 492 300 C 482 424, 374 498, 258 492 C 142 486, 78 428, 66 320 Z"/>
+              <path d="M108 316 C 98 222, 186 144, 294 138 C 404 132, 466 210, 458 302 C 450 402, 358 460, 264 456 C 170 452, 118 402, 108 316 Z"/>
+              <path d="M152 312 C 144 240, 218 184, 304 180 C 394 176, 436 236, 430 306 C 424 384, 346 424, 276 420 C 204 416, 160 376, 152 312 Z"/>
+            </g>
+            <!-- inner plains -->
+            <path d="M152 312 C 144 240, 218 184, 304 180 C 394 176, 436 236, 430 306 C 424 384, 346 424, 276 420 C 204 416, 160 376, 152 312 Z" fill="#F6D086"/>
+            <path d="M198 308 C 192 258, 248 220, 312 218 C 378 216, 408 260, 404 306 C 400 358, 340 386, 290 382 C 240 378, 204 352, 198 308 Z" fill="#F2B45C"/>
+            <path d="M236 306 C 232 272, 270 248, 316 246 C 362 244, 382 274, 380 306 C 378 338, 336 356, 300 352 C 264 348, 238 334, 236 306 Z" fill="#EE9A4B"/>
+            <!-- flag on peak -->
+            <g transform="translate(320,236)">
+              <path d="M0 34 V-46" stroke="#211D18" stroke-width="4" stroke-linecap="round"/>
+              <path d="M0 -46 L34 -36 L0 -24 Z" fill="#E4572E" stroke="#211D18" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+            <!-- dotted path -->
+            <path d="M262 500 C 250 458, 306 440, 300 402 C 295 372, 262 366, 272 336" stroke="#211D18" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <!-- trees -->
+            <g transform="translate(144,392)">
+              <path d="M0 30 V12" stroke="#211D18" stroke-width="3"/>
+              <path d="M0 12 L-13 12 L0 -8 L13 12 Z" fill="#6A9A6A" stroke="#211D18" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M0 -4 L-10 -4 L0 -20 L10 -4 Z" fill="#7FB07F" stroke="#211D18" stroke-width="2.6" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(426,392)">
+              <path d="M0 26 V10" stroke="#211D18" stroke-width="3"/>
+              <path d="M0 10 L-11 10 L0 -7 L11 10 Z" fill="#6A9A6A" stroke="#211D18" stroke-width="2.6" stroke-linejoin="round"/>
+            </g>
+            <!-- stars / crosses -->
+            <g stroke="#211D18" stroke-width="2.4" stroke-linecap="round">
+              <path d="M150 104 l0 14 m-7 -7 h14"/>
+              <path d="M428 250 l0 11 m-5.5 -5.5 h11"/>
+              <path d="M212 462 l0 10 m-5 -5 h10"/>
+            </g>
+            <!-- small bird -->
+            <path d="M344 92 q8 -9 16 0 q8 -9 16 0" stroke="#211D18" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="dims">
+        <div class="dims-head">
+          <h2>测的是这五样东西</h2>
+          <p>不是贴标签，是量坐标。</p>
+        </div>
+        <ol class="dim-list">
+          <li><span class="num">01</span><div><h3>开放性</h3><p>你对陌生和未知的胃口有多大。</p></div></li>
+          <li><span class="num">02</span><div><h3>秩序感</h3><p>你怎么安排事情，怎么对待计划。</p></div></li>
+          <li><span class="num">03</span><div><h3>能量场</h3><p>你从哪里充电：人群里，还是独处时。</p></div></li>
+          <li><span class="num">04</span><div><h3>温度</h3><p>你如何靠近人，如何处理分歧。</p></div></li>
+          <li><span class="num">05</span><div><h3>潮汐</h3><p>你的情绪有多敏感，起伏有多大。</p></div></li>
+        </ol>
+      </div>
+
+      <div class="contrast">
+        <div class="paper-card red">
+          <h3><i></i>MBTI 的做法</h3>
+          <p>用 16 个格子装人。测完你拿到四个字母，然后去找「像我吗」。</p>
+        </div>
+        <div class="paper-card yellow">
+          <h3><i></i>这张图的做法</h3>
+          <p>用 5 条连续坐标标出你现在站在哪儿：一张地形图、一个最接近的原型、三句可能戳中你的话。</p>
+        </div>
+      </div>
+
+      <div class="foot">
+        本测试基于大五人格（Big Five / OCEAN）公开研究框架改写，仅用于自我探索与娱乐，不构成心理或医学诊断。所有作答只在你的浏览器里计算，不上传、不记录、不需要登录。<br>
+        <b>精神地貌</b> · 把人格测成一张地形图
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-shell">
+      <div class="quiz-head">
+        <div class="q-count"><span id="qNum">01</span><span class="of">/ <span id="qTotal">40</span></span></div>
+        <div class="q-pct" id="qPct">0%</div>
+      </div>
+      <div class="progress"><i id="qBar"></i></div>
+
+      <div class="q-tag" id="qTag">第 1 题</div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-hint">按第一反应选，不用想太久。没有对错。</div>
+
+      <div class="options" id="opts"></div>
+
+      <div class="quiz-nav">
+        <button class="link-btn" id="prevBtn" type="button">← 上一题</button>
+        <div class="dot-row" id="dots"></div>
+        <button class="link-btn" id="quitBtn" type="button">退出</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-result" class="screen">
+    <div class="res-shell" id="resultShell"></div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= DATA ================= */
+  var QUESTIONS = [
+    {t:"我很少去想象那些“不可能发生”的事。", d:"O", r:true},
+    {t:"做事之前，我会先把步骤和截止时间排清楚。", d:"C", r:false},
+    {t:"在一群陌生人里，我通常能很快找到话头。", d:"E", r:false},
+    {t:"即使我不同意对方，我也会尽量先理解他的处境。", d:"A", r:false},
+    {t:"一件小事也可能让我反复想很久。", d:"N", r:false},
+    {t:"我常常被一个跟现实无关的念头勾住，一追就是半天。", d:"O", r:false},
+    {t:"答应别人的事，我基本不需要别人再提醒。", d:"C", r:false},
+    {t:"聚会时我多半找个安静的角落坐着，不太想往中间凑。", d:"E", r:true},
+    {t:"别人说完话，我常常先想到的是他哪里没说对。", d:"A", r:true},
+    {t:"我常常会担心还没发生的事。", d:"N", r:false},
+    {t:"去一个没去过的地方，我总想绕开大路，往小巷子里钻。", d:"O", r:false},
+    {t:"我的桌面、文件或日程通常是乱的，找东西靠运气。", d:"C", r:true},
+    {t:"和很多人待在一起，会让我觉得充满电。", d:"E", r:false},
+    {t:"争论起来，我常常非要争到对方认输才肯停。", d:"A", r:true},
+    {t:"遇到突发状况时，我通常能很快稳住自己。", d:"N", r:true},
+    {t:"下馆子我基本只点那几样，菜单翻半天，最后还是选老样子。", d:"O", r:true},
+    {t:"我容易临时起意，把原计划整个推翻。", d:"C", r:true},
+    {t:"排队等电梯的时候，我一般低头看手机，不主动跟旁边的人搭话。", d:"E", r:true},
+    {t:"我愿意为了别人的方便，多花一点自己的时间。", d:"A", r:false},
+    {t:"被否定的时候，我需要比较久才能缓过来。", d:"N", r:false},
+    {t:"碰到说法很绕的艺术片或者小说，我多半看到一半就放下了。", d:"O", r:true},
+    {t:"哪怕没人监督，我也会把一件事做到自己满意的程度。", d:"C", r:false},
+    {t:"在台上讲完一段，底下有人笑、有人接话，我会越讲越来劲。", d:"E", r:false},
+    {t:"朋友跟我倒苦水，我通常听完就给他列几条解决办法，很少说软话。", d:"A", r:true},
+    {t:"我的情绪很少有大起大落。", d:"N", r:true},
+    {t:"我对抽象的概念、理论或隐喻很着迷。", d:"O", r:false},
+    {t:"截止日期前最后几天，我才会真正进入干活的节奏。", d:"C", r:true},
+    {t:"饭桌上我多半听别人讲，轮到我开口就简单两句带过。", d:"E", r:true},
+    {t:"我觉得大部分人都是值得信任的。", d:"A", r:false},
+    {t:"别人脸色不好，我多半觉得是他自己的事，不太往心里去。", d:"N", r:true},
+    {t:"手机、软件这些东西能用就行，新出的功能我懒得去试。", d:"O", r:true},
+    {t:"出门前我会把要带的东西过一遍，很少落下什么。", d:"C", r:false},
+    {t:"冷场的时候，我会忍不住抛个话题把场子接起来。", d:"E", r:false},
+    {t:"看到不对的地方，我常常当场就指出来，顾不上对方的台阶。", d:"A", r:true},
+    {t:"第二天要交什么、要见什么人，我前一晚多半睡不踏实。", d:"N", r:false},
+    {t:"看到两个八竿子打不着的东西，我会忍不住想它们能怎么凑到一起。", d:"O", r:false},
+    {t:"说好要记账、要早起，我一般撑不过一个星期。", d:"C", r:true},
+    {t:"班上或者单位要搞活动，我一般躲在后排，张罗的事留给别人。", d:"E", r:true},
+    {t:"一群人吃饭，我会先问一圈谁有什么忌口，再点自己的菜。", d:"A", r:false},
+    {t:"计划突然被打乱，我顶多叹口气，接着往下办。", d:"N", r:true}
+  ];
+
+  var OPTIONS = ["完全不像我","不太像我","一半一半","比较像我","非常像我"];
+
+  var DIMS = [
+    {k:"O", cn:"开放性", en:"OPENNESS", color:"#E8A33D"},
+    {k:"C", cn:"秩序感", en:"CONSCIENTIOUSNESS", color:"#3F6C9E"},
+    {k:"E", cn:"能量场", en:"EXTRAVERSION", color:"#E4572E"},
+    {k:"A", cn:"温度", en:"AGREEABLENESS", color:"#5F8F63"},
+    {k:"N", cn:"潮汐", en:"NEUROTICISM", color:"#A9714B"}
+  ];
+
+  var DIM_NOTES = {
+  "O": {
+    "high": "陌生地方、怪念头、没用的冷知识，随便一样都能把你勾走半天。",
+    "mid": "遇到新东西你愿意试两下，试完不顺手也能换回老办法。",
+    "low": "熟门熟路的地方最让你安心，力气都花在看得见结果的事上。"
+  },
+  "C": {
+    "high": "事情没过完，你心里总悬着；清单一条条划掉，才睡得踏实。",
+    "mid": "计划写得出来，也改得动；赶不上时你叹口气，重新排一排。",
+    "low": "表格和截止日像绳子；你更信临场的劲，先把眼前的做了再说。"
+  },
+  "E": {
+    "high": "人一多你反倒来劲，聊完一圈，回家路上还在回味谁说了什么。",
+    "mid": "热闹能凑，安静也能待；去不去，看当天心情，也看对面是谁。",
+    "low": "人散了，你才真正松下来；一整个下午没人找，对你正合适。"
+  },
+  "A": {
+    "high": "别人眉头刚皱起来你就感觉到了，话到嘴边，先软了三分。",
+    "mid": "你有同情心，也守着自己的线；该说不的时候，说得出口。",
+    "low": "你看事情先看对错，不怕把话挑明；别人觉得你冷，你倒觉得省事。"
+  },
+  "N": {
+    "high": "一句没头没尾的话能在你脑子里过三遍，夜里翻个身，它还在。",
+    "mid": "事情来了会慌，慌个十分钟也能坐回桌前，把该做的做完。",
+    "low": "你真摔了跟头，拍拍灰也就起来了，旁边的人反倒还替你紧张着。"
+  }
+};
+
+  /* 行为场景：DIM_SCENES[dim][level] = {daily, rel, work} */
+  var DIM_SCENES = {
+  "O": {
+    "high": {
+      "daily": "周末说走就走，路线走到一半改了，也不太心疼。",
+      "rel": "你爱带对方去没试过的小店、没看过的电影，看对方一脸新鲜。",
+      "work": "新想法一冒头就想试，最烦别人一上来就画边界、定框框。"
+    },
+    "mid": {
+      "daily": "常去的咖啡馆不会腻，新开的店也愿意进去坐一坐。",
+      "rel": "你懂得给关系留白，偶尔也主动安排一点新鲜花样。",
+      "work": "熟悉的流程照走，碰到新工具也肯花半天摸一摸。"
+    },
+    "low": {
+      "daily": "固定那几家店、固定那几条路，你走得很舒服。",
+      "rel": "你更在意熟悉的感觉，惊喜太大反而先让你愣一下。",
+      "work": "把熟手的事做深做透，比学一堆新东西让你踏实。"
+    }
+  },
+  "C": {
+    "high": {
+      "daily": "冰箱贴、便签、手机提醒，日子被你排得清清楚楚。",
+      "rel": "约好的时间你从不含糊，纪念日也提前记在日历上。",
+      "work": "任务到手里先拆步骤，交出去之前还要自己查两遍。"
+    },
+    "mid": {
+      "daily": "该收的时候收拾，忙起来桌上摊几天也忍了。",
+      "rel": "你会提前订好餐厅，也会临出门才决定去哪儿。",
+      "work": "有清单也有变通，进度落后就加个班补回来。"
+    },
+    "low": {
+      "daily": "快递拆完能放三天，想收拾的时候一口气全清。",
+      "rel": "纪念日你常常当天才想起来，好在道歉补得很快。",
+      "work": "开始干活全靠状态，截止日越近，手速反而越快。"
+    }
+  },
+  "E": {
+    "high": {
+      "daily": "周末没人约你会有点空，手机一响就来了精神。",
+      "rel": "你爱把朋友攒到一块，热闹散了还有点意犹未尽。",
+      "work": "开会讨论你总爱接话，人一多，干活反倒不累。"
+    },
+    "mid": {
+      "daily": "一个人能过一整天，朋友一叫也马上换鞋出门。",
+      "rel": "你愿意听对方讲，也守得住自己那份安静时间。",
+      "work": "团建能去，加班到深夜也扛得住，看那周的精力。"
+    },
+    "low": {
+      "daily": "一个人逛超市、做饭、看片，一天很快就过去。",
+      "rel": "你更爱跟一两个老朋友坐着，人一多，话就少了。",
+      "work": "独立干活效率最高，被人拉去开会凑数就难受。"
+    }
+  },
+  "A": {
+    "high": {
+      "daily": "外卖晚到半小时，你先说没事，回头才跟朋友吐槽。",
+      "rel": "对方心情不好，你能一直陪着，等他自己说得出来。",
+      "work": "同事来求助，你手头再忙也先应下来，回头补自己的活。"
+    },
+    "mid": {
+      "daily": "能让就让一步，真触到你的线，也不会陪着笑。",
+      "rel": "你会哄人，也会在别扭时说清楚自己哪里不舒服。",
+      "work": "配合别人没问题，意见不同时也敢当面提出来。"
+    },
+    "low": {
+      "daily": "遇到插队加塞的人，你通常会直接开口，不绕弯子。",
+      "rel": "你不太说软话，好处是答应过的事一定办到，很少食言。",
+      "work": "讨论时你盯着事不盯人，争完还能坐一桌吃饭。"
+    }
+  },
+  "N": {
+    "high": {
+      "daily": "体检查出一个小箭头，你能上网查到凌晨两点。",
+      "rel": "对方语气冷了一度，你已经在心里排练了一整晚。",
+      "work": "发出去的那份文件，你会反复确认有没有发错附件。"
+    },
+    "mid": {
+      "daily": "夜里也会翻来覆去地乱想，天亮了该买菜买菜。",
+      "rel": "吵架时会急，气消得也不算慢，隔天能坐下聊。",
+      "work": "接到急活会心慌，先深呼吸，再把任务拆开做。"
+    },
+    "low": {
+      "daily": "临时改行程、走错路，你多半笑一下就过去了。",
+      "rel": "吵架能就事论事，吵完就翻篇，过后很少翻旧账。",
+      "work": "临近交付你照样睡得着，出了岔子先找补救办法。"
+    }
+  }
+};
+
+  /* 原型库：vec = [O, C, E, A, N] 各 0~1 */
+  var PROTOS = [
+    {id:"voyager", name:"远航者", en:"THE VOYAGER", vec:[0.85,0.55,0.55,0.55,0.4],
+      line:"你的日子多半是按探索展开的，计划常给临时起意让路。",
+      desc:"陌生事物对你有一种天然的吸引力。跟稳稳当当的结果相比，你更想知道还有没有别的走法。别人爱给答案，你想要的是地图。这股往外走的劲一直在，再平常的日子也能被你走出新路线。",
+      shadow:"新鲜劲一过就容易不耐烦，事情常常停在最好玩的那一段。",
+      tip:"挑一条主线走到底，比再开五条岔路更划算。",
+      rel:"恋爱里你爱带对方去没去过的地方；对方想稳定下来时，你会先慌一下。",
+      work:"适合开新项目、跑新市场；收尾和归档的活儿，得找个人替你盯着。"},
+    {id:"observer", name:"深海观测者", en:"THE ABYSSAL OBSERVER", vec:[0.85,0.5,0.25,0.5,0.72],
+      line:"你站在人群外面看，往往比挤在里头看得清楚。",
+      desc:"你心里有一大片深水区，爱想，爱看，对细微的情绪和说不清的意义都敏感。热闹证明不了什么，独处反而让你回到自己的节奏。你对世界的理解，多半来自一次次向内潜。",
+      shadow:"想得太深，会把还没发生的事先在脑子里演完一遍。",
+      tip:"把心里看到的写下来、画下来，它需要一个出口。",
+      rel:"你不太主动说，却记得对方随口提过的小事；闹别扭时习惯先把自己关起来。",
+      work:"一个人闷头研究能出好东西；天天开会、随时回消息的活儿，会把你耗得没脾气。"},
+    {id:"architect", name:"秩序建筑师", en:"THE ARCHITECT", vec:[0.6,0.9,0.45,0.45,0.35],
+      line:"你相信把结构搭好，乱的地方自己会归位。",
+      desc:"你擅长把含糊的事拆成步骤，把乱麻理成系统。你不靠灵感过日子，靠的是把该做的做完、把细节对齐。别人说你严谨，你心里想的是：重要的事没法交给“差不多”。",
+      shadow:"对秩序的执着，偶尔会变成对意外的过敏。",
+      tip:"计划里留一块空白，那算余地，别当失控。",
+      rel:"纪念日、账单、旅行表，你会排得明明白白；对方临时改主意，你得缓一会儿。",
+      work:"定流程、搭框架、盯进度，交到你手里很放心；临场改需求最让你皱眉。"},
+    {id:"nightwatch", name:"守夜人", en:"THE NIGHTWATCH", vec:[0.45,0.85,0.25,0.5,0.68],
+      line:"你不声张，很多事却是你在后面托着。",
+      desc:"你的责任感很重，答应的事记在心里，没人看见的部分也照做。你先想最坏的结果，所以准备得总比别人多。安全感对你来说很简单：我尽到了责任。别人的夸奖排在后面。",
+      shadow:"把别人的期待扛得太久，会忘记问自己愿不愿意。",
+      tip:"偶尔把“应该”和“我想”摆到一张桌上对一对。",
+      rel:"朋友深夜一个电话，你多半会接；轮到自己难受，却半天开不了口。",
+      work:"收尾、兜底、没人愿意接的杂事，最后常落到你桌上；功劳栏里你的名字不一定显眼。"},
+    {id:"drifter", name:"荒野漫游者", en:"THE DRIFTER", vec:[0.82,0.22,0.45,0.5,0.42],
+      line:"别人忙着修路，你在找没有路的地方。",
+      desc:"一眼望到头的安排让你难受，规则在你眼里更像建议。好奇心牵着你的注意力到处走，想到什么就去试，常常同时开着好几个口子。你的日子不整齐，身上却有一股野生的劲。",
+      shadow:"开头多，收尾少，机会容易从“还没做完”里溜走。",
+      tip:"挑一件小事逼自己做完，闭合那一下其实挺甜。",
+      rel:"你讨厌被管，也不太会管人；关系里最怕对方天天追问“接下来怎么办”。",
+      work:"新点子、新方向你上手快；按小时打卡、天天写周报的地方，你待不长。"},
+    {id:"crucible", name:"熔炉", en:"THE CRUCIBLE", vec:[0.55,0.45,0.8,0.4,0.78],
+      line:"你把自己烧得很旺，也容易被自己烫到。",
+      desc:"你的能量来得又猛又直接：喜欢就整个扑上去，不爽也藏不住。你在场子里很容易成为气氛的来源，情绪和行动都比别人快半拍。你也讲理性，只是它上场晚，负责收拾残局。",
+      shadow:"冲动做的决定，事后要花更多力气收尾。",
+      tip:"大事先过一夜，第二天火还在，再动手。",
+      rel:"你爱得直接，脾气来得也快；吵完不记仇，转头还想拉着对方把话说开。",
+      work:"开局冲锋、救火、带节奏，你都在行；重复又琐碎的收尾活最磨你。"},
+    {id:"sun", name:"太阳", en:"THE SUN", vec:[0.55,0.55,0.82,0.8,0.25],
+      line:"你在的地方，别人会不自觉地松下来。",
+      desc:"你身上有一种稳定的明亮：愿意靠近人，愿意给回应，也愿意把光分出去。你对人天然信任，不太记仇，情绪不容易长时间待在暗处。你让别人舒服，这份舒服不该被当成你的义务。",
+      shadow:"太习惯照顾气氛，会忽略自己那句“其实我不太想”。",
+      tip:"允许自己扫兴一次，关系不会因此散掉。",
+      rel:"你记得对方爱吃什么，也总能把气氛圆回来；有时委屈自己，还笑着说没事。",
+      work:"你在团队里像润滑剂，跨部门扯皮的事找你最合适；需要一个人闷头干的活儿，别全压给你。"},
+    {id:"mediator", name:"调停者", en:"THE MEDIATOR", vec:[0.6,0.55,0.45,0.88,0.65],
+      line:"两边你都能看见，所以常常替别人疼。",
+      desc:"你的共情雷达很灵，别人还没说出口的情绪，你先感觉到了。你愿意为关系退让，也希望每个人都好，所以在冲突里很难利落地站到一边。你细腻、体贴，只是这份细腻有时会反噬自己。",
+      shadow:"把别人的情绪背在身上，自己的情绪就没地方放。",
+      tip:"先问一句“这是谁的事”，再决定要不要管。",
+      rel:"朋友吵架你两边劝，自己的委屈却最后一个说；住在一起，你会先记住对方的口味和雷点。",
+      work:"适合做协调、客服、带新人；两份互相打架的指令同时压过来，你会格外难受。"},
+    {id:"island", name:"孤岛", en:"THE ISLAND", vec:[0.65,0.55,0.22,0.22,0.55],
+      line:"你在人群里不热络，多半是没碰上值得你花时间的人。",
+      desc:"你对关系有自己的筛选标准，宁可一个人待着，也不想勉强热络。你有判断，有节奏，不太被人情和舆论牵着走。别人说你冷，你心里清楚自己只是不爱演。",
+      shadow:"独立慢慢成了城墙，有时也会挡住真正想靠近的人。",
+      tip:"给值得的人留一扇窄门，其他人不必都请进来。",
+      rel:"你的朋友不多，但每个都处得久；对方若想天天黏着，你会往后退半步。",
+      work:"一个人扛一块业务很稳；团建、酒局、拉群，你能避就避，交代的事却从不拖。"},
+    {id:"engineer", name:"工程师", en:"THE ENGINEER", vec:[0.35,0.88,0.4,0.45,0.28],
+      line:"做出来的东西才算数，说得好听排第二。",
+      desc:"你务实、精确、认证据，讨厌模糊和一拖再拖。遇到问题习惯拆开，一个一个解决，不太被情绪牵着走。你的可靠是能被预测的：事情交给你，别人就不用再操心。",
+      shadow:"太专注在“对”上，会忽略对方此刻需要被听见。",
+      tip:"先接住情绪，再谈方案，顺序换一下效果好很多。",
+      rel:"你表达爱靠修东西、记事、把生活安排好；对方说“我今天好累”，你张口就是解决方案。",
+      work:"排期、拆解、排错，你是队里最稳的那块；让人汇报心情、讲感受，你不太接得住。"},
+    {id:"stilllife", name:"静物", en:"THE STILL LIFE", vec:[0.38,0.55,0.22,0.62,0.22],
+      line:"你身上有一股不争的安静。",
+      desc:"你的情绪起伏不大，也不太需要外界点头。你喜欢慢一点、稳一点的生活，一个人也能把日子过得有内容。你待人温和，不强求亲近；看着淡，心里其实很清楚自己要什么。",
+      shadow:"太能忍让、太能自足，容易把想要的东西默默让掉。",
+      tip:"偶尔把需求说出口，它不会弄坏你的安宁。",
+      rel:"你不太查岗，也不爱黏人；对方认真问“你要什么”时，你常常说“都行”。",
+      work:"适合长期做同一件事，慢工出细活；要你天天抢资源、喊口号，你会累。"},
+    {id:"resonator", name:"共鸣者", en:"THE RESONATOR", vec:[0.62,0.35,0.72,0.82,0.58],
+      line:"你像一台情绪放大器，能让人被理解，也容易被自己耗到。",
+      desc:"你热络、真诚、愿意接住别人的话，也容易被气氛和故事点着。你的表达有感染力，身边不缺愿意跟你掏心窝子的人。你的世界是彩色的，颜色也会跟着情绪翻涌。",
+      shadow:"太容易受外界影响，别人一句评价能让你琢磨半天。",
+      tip:"每天留一段不带任何人的时间，把自己捞回来。",
+      rel:"你记得对方每一点情绪，也容易把他的坏心情一块儿扛回家；聊得越深，越舍不得抽身。",
+      work:"适合做需要感染力的活：宣讲、内容、带团队；办公室里的暗流和冷脸，最耗你的电。"},
+    {id:"pendulum", name:"钟摆", en:"THE PENDULUM", vec:[0.55,0.35,0.55,0.55,0.88],
+      line:"你的感受比事实先到，声音还更大。",
+      desc:"你的心很灵敏，对语气、细节、氛围都有感知。你能很热烈，也会突然低落，情绪像潮水有起有落。别人说你太敏感，你知道那份敏感里养着你的创造力。",
+      shadow:"把一时的感受当成结论，容易在情绪里做选择。",
+      tip:"情绪最猛的时候只做小事，等退潮再拍板。",
+      rel:"你爱起来很浓，低落时又怕拖累对方；一句话能让你暖一天，也能让你冷半天。",
+      work:"灵感型选手，状态好时产出很猛；情绪一乱就坐不住，节奏容易断。"},
+    {id:"bystander", name:"旁观者", en:"THE BYSTANDER", vec:[0.55,0.62,0.32,0.4,0.32],
+      line:"你习惯先站在场外看一眼，再决定要不要进去。",
+      desc:"你清醒、克制，有判断力，不爱起哄也不爱站队。你做事有自己的章法，情绪很少写在脸上。别人觉得你有距离，你只是把力气留给真正值得的事。",
+      shadow:"看得太久，会错过那些需要立刻表态的时刻。",
+      tip:"想清楚自己站在哪边，之后不妨让人看见。",
+      rel:"你冷静、能听，偶尔显得不像在谈恋爱；对方要的是态度，你给的是分析。",
+      work:"适合做评估、把关、拍板前的最后一道检查；表态大会、站队场合，你不太爱露面。"},
+    {id:"kite", name:"风筝", en:"THE KITE", vec:[0.88,0.25,0.55,0.55,0.75],
+      line:"你的灵感飞得很高，线却常常握不太紧。",
+      desc:"你脑子里常冒出别人想不到的画面和连接，对美和可能性都很敏感。你的兴致和情绪一样，来得快、飘得远。你需要自由，也需要一个锚，免得被风吹到哪儿算哪儿。",
+      shadow:"灵光一闪很多，落到成品上的很少。",
+      tip:"给每个好点配一个三十分钟能做完的第一步。",
+      rel:"你浪漫、点子多，纪念日常常临时起意；对方想要确定感，你会觉得线被拽紧了。",
+      work:"头脑风暴、策划创意是你的高光；执行表、复盘表、日报，对你都是折磨。"},
+    {id:"undertow", name:"暗涌", en:"THE UNDERTOW", vec:[0.7,0.45,0.3,0.25,0.82],
+      line:"你看到的比说出来的多。",
+      desc:"你敏锐、独立，身上带棱角，对虚伪和敷衍的容忍度很低。你不太迎合，也不太解释自己，表面平静，底下存着很多没说出口的判断。你身上有一种危险又吸引人的深度。",
+      shadow:"防备心太重时，会把善意也看成算计。",
+      tip:"给别人一点“你说了算”的权限，你会轻松很多。",
+      rel:"你爱得深，也藏得深；对方得靠猜，猜错几次，你就默默把门关上了。",
+      work:"看人看事很准，敢说别人不敢说的；人情世故的周旋，你懒得配合。"}
+  ];
+
+  /* ================= STATE ================= */
+  var state = {screen:"landing", idx:0, answers:[], scores:null, ranking:null, busy:false};
+
+  /* ================= HELPERS ================= */
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._tm); t._tm=setTimeout(function(){t.classList.remove("show");},2200); }
+
+  function show(name){
+    state.screen = name;
+    ["landing","quiz","result"].forEach(function(n){
+      $("screen-"+n).classList.toggle("active", n===name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ================= SCORE ================= */
+  function computeScores(answers){
+    var sum={O:0,C:0,E:0,A:0,N:0}, cnt={O:0,C:0,E:0,A:0,N:0};
+    QUESTIONS.forEach(function(q,i){
+      var v = answers[i];
+      if(v==null) v=3;
+      if(q.r) v = 6 - v;
+      sum[q.d]+=v; cnt[q.d]++;
+    });
+    var out={};
+    ["O","C","E","A","N"].forEach(function(k){
+      out[k] = Math.round((sum[k]-cnt[k])/(cnt[k]*4)*100);
+    });
+    return out;
+  }
+  function matchProto(scores){
+    var u={O:scores.O/100,C:scores.C/100,E:scores.E/100,A:scores.A/100,N:scores.N/100};
+    return PROTOS.map(function(p){
+      var d=0;
+      ["O","C","E","A","N"].forEach(function(k,i){ var t=u[k]-p.vec[i]; d+=t*t; });
+      d = Math.sqrt(d);
+      var sim = Math.round((1 - d/Math.sqrt(5))*100);
+      return {p:p, d:d, sim:clamp(sim,0,100)};
+    }).sort(function(a,b){ return a.d-b.d; });
+  }
+
+  /* ================= LANDING ================= */
+  $("startBtn").addEventListener("click", function(){ startQuiz(); });
+  $("brandLink").addEventListener("click", function(e){
+    e.preventDefault();
+    try { history.replaceState(null,"", location.pathname + location.search); } catch(err){}
+    show("landing");
+  });
+
+  function startQuiz(){
+    state.idx=0; state.answers=[]; state.busy=false;
+    try { history.replaceState(null,"", location.pathname + location.search); } catch(e){}
+    show("quiz");
+    renderQuestion();
+  }
+
+  /* ================= QUIZ ================= */
+  function renderQuestion(){
+    var i = state.idx;
+    var q = QUESTIONS[i];
+    var total = QUESTIONS.length;
+
+    $("qNum").textContent = String(i+1).padStart(2,"0");
+    $("qTotal").textContent = String(total);
+    var pct = Math.round(i/total*100);
+    $("qPct").textContent = pct + "%";
+    $("qBar").style.width = (i/total*100) + "%";
+    $("qTag").textContent = "第 " + (i+1) + " 题";
+    $("qText").textContent = q.t;
+
+    var opts = $("opts");
+    opts.innerHTML = "";
+    OPTIONS.forEach(function(label, k){
+      var b = el("button","opt");
+      b.type="button";
+      b.innerHTML = '<span class="num">'+(k+1)+'</span><span>'+esc(label)+'</span>';
+      b.addEventListener("click", function(){ choose(k+1); });
+      opts.appendChild(b);
+    });
+
+    var dots = $("dots");
+    dots.innerHTML = "";
+    var step = Math.max(1, Math.ceil(total/20));
+    for(var d=0; d<total; d+=step){
+      var dot = el("i");
+      if(d <= i) dot.className = "on";
+      dots.appendChild(dot);
+    }
+    $("prevBtn").disabled = (i===0);
+  }
+
+  function choose(v){
+    if(state.busy || state.idx >= QUESTIONS.length) return;
+    state.busy = true;
+    state.answers[state.idx] = v;
+
+    var buttons = $("opts").querySelectorAll(".opt");
+    buttons.forEach(function(b, k){ b.classList.toggle("sel", k===v-1); });
+
+    setTimeout(function(){
+      state.busy = false;
+      if(state.idx >= QUESTIONS.length-1){
+        finish();
+      } else {
+        state.idx++;
+        renderQuestion();
+      }
+    }, 240);
+  }
+
+  $("prevBtn").addEventListener("click", function(){
+    if(state.busy || state.idx===0) return;
+    state.idx--;
+    renderQuestion();
+  });
+  $("quitBtn").addEventListener("click", function(){
+    if(state.busy) return;
+    try { history.replaceState(null,"", location.pathname + location.search); } catch(e){}
+    show("landing");
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(state.screen !== "quiz") return;
+    if(e.key >= "1" && e.key <= "5"){ choose(parseInt(e.key,10)); }
+    else if(e.key === "Backspace" || e.key === "ArrowLeft"){ if(!state.busy && state.idx>0){ state.idx--; renderQuestion(); } }
+  });
+
+  function finish(){
+    state.scores = computeScores(state.answers);
+    state.ranking = matchProto(state.scores);
+    var hash = "#r=" + [state.scores.O, state.scores.C, state.scores.E, state.scores.A, state.scores.N].join(",");
+    try { history.replaceState(null,"", location.pathname + location.search + hash); } catch(e){}
+    renderResult();
+    show("result");
+  }
+
+  /* ================= TOPO (result art) ================= */
+  var TOPO_KEYS = ["O","C","E","A","N"];
+  function topoPts(scores, cx, cy, R){
+    var pts=[];
+    for(var i=0;i<5;i++){
+      var k = TOPO_KEYS[i];
+      var a = -Math.PI/2 + i*2*Math.PI/5;
+      var r = R*(0.24 + 0.76*(scores[k]/100));
+      pts.push([cx + Math.cos(a)*r, cy + Math.sin(a)*r]);
+    }
+    return pts;
+  }
+  function smoothSegs(pts){
+    var n=pts.length, segs=[];
+    for(var i=0;i<n;i++){
+      var p0=pts[(i-1+n)%n], p1=pts[i], p2=pts[(i+1)%n], p3=pts[(i+2)%n];
+      segs.push([
+        p1,
+        [p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6],
+        [p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6],
+        p2
+      ]);
+    }
+    return segs;
+  }
+  function smoothPath(pts, close){
+    var segs=smoothSegs(pts), d="M "+pts[0][0].toFixed(1)+" "+pts[0][1].toFixed(1);
+    segs.forEach(function(s){
+      d += " C "+s[1][0].toFixed(1)+" "+s[1][1].toFixed(1)+", "+s[2][0].toFixed(1)+" "+s[2][1].toFixed(1)+", "+s[3][0].toFixed(1)+" "+s[3][1].toFixed(1);
+    });
+    return d+(close?" Z":"");
+  }
+  function scalePts(pts, cx, cy, k){
+    return pts.map(function(p){ return [cx+(p[0]-cx)*k, cy+(p[1]-cy)*k]; });
+  }
+
+  function topoSVG(scores){
+    var cx=200, cy=208, R=128;
+    var pts = topoPts(scores, cx, cy, R);
+    var g = "";
+    // soft backdrop
+    g += '<circle cx="200" cy="210" r="172" fill="#FBE7C6"/>';
+    // contour layers (scaled versions of the data shape)
+    [1.28, 1.12, 1.0].forEach(function(k, idx){
+      var p = scalePts(pts, cx, cy, k);
+      g += '<path d="'+smoothPath(p,true)+'" fill="'+(idx===0?'rgba(242,193,78,.34)':idx===1?'rgba(238,154,75,.30)':'rgba(228,87,46,.22)')+'" stroke="#211D18" stroke-opacity="'+(idx===0?'.22':'.34')+'" stroke-width="2"/>';
+    });
+    // axes
+    for(var i=0;i<5;i++){
+      var a = -Math.PI/2 + i*2*Math.PI/5;
+      var x2 = cx + Math.cos(a)*(R*0.96), y2 = cy + Math.sin(a)*(R*0.96);
+      g += '<line x1="'+cx+'" y1="'+cy+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#211D18" stroke-opacity=".13" stroke-width="1.5"/>';
+    }
+    // dashed base ring
+    g += '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#211D18" stroke-opacity=".22" stroke-width="1.8" stroke-dasharray="2 7" stroke-linecap="round"/>';
+    // data outline
+    g += '<path d="'+smoothPath(pts,true)+'" fill="rgba(228,87,46,.20)" stroke="#211D18" stroke-width="3.2" stroke-linejoin="round"/>';
+    // points + labels
+    var labels={O:"开放性",C:"秩序感",E:"能量场",A:"温度",N:"潮汐"};
+    for(var j=0;j<5;j++){
+      var p = pts[j];
+      var a2 = -Math.PI/2 + j*2*Math.PI/5;
+      var lx = cx + Math.cos(a2)*(R+40), ly = cy + Math.sin(a2)*(R+40);
+      var anchor = Math.abs(lx-cx) < 14 ? "middle" : (lx > cx ? "start" : "end");
+      var dy = Math.sin(a2) < -0.5 ? -4 : 8;
+      g += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="6.5" fill="#E4572E" stroke="#FFF9F0" stroke-width="2.5"/>';
+      g += '<text x="'+lx.toFixed(1)+'" y="'+(ly+dy).toFixed(1)+'" text-anchor="'+anchor+'" fill="#211D18" font-size="14" font-weight="700" font-family="\'Noto Sans SC\',\'Microsoft YaHei\',sans-serif">'+labels[TOPO_KEYS[j]]+' <tspan fill="#E4572E" font-size="13">'+Math.round(scores[TOPO_KEYS[j]])+'</tspan></text>';
+    }
+    return '<svg viewBox="0 0 400 400" role="img" aria-label="五维精神地形图" xmlns="http://www.w3.org/2000/svg">'+g+'</svg>';
+  }
+
+  function dimLevel(v){ return v>=65 ? "high" : (v<=35 ? "low" : "mid"); }
+  function dimLevelCN(v){ return v>=65 ? "偏高" : (v<=35 ? "偏低" : "适中"); }
+
+  function renderResult(){
+    var s = state.scores;
+    var top = state.ranking[0].p;
+    var r2 = state.ranking[1], r3 = state.ranking[2];
+    var keys = ["O","C","E","A","N"];
+
+    var sorted = keys.slice().sort(function(a,b){ return s[b]-s[a]; });
+    var hi = sorted[0], lo = sorted[4];
+    var dimName = {}; DIMS.forEach(function(d){ dimName[d.k]=d.cn; });
+
+    var bars = DIMS.map(function(d){
+      var v = s[d.k], lv = dimLevel(v);
+      var note = DIM_NOTES[d.k][lv];
+      return '<div class="bar">'
+        + '<div class="bar-head"><span class="nm">'+d.cn+'</span><span class="lvl">'+dimLevelCN(v)+'</span><span class="val">'+v+'</span></div>'
+        + '<div class="bar-track"><i data-w="'+v+'" style="background:'+d.color+'"></i></div>'
+        + '<div class="bar-note">'+note+'</div>'
+        + '</div>';
+    }).join("");
+
+    var sceneHtml = "";
+    if(DIM_SCENES){
+      sceneHtml = '<div class="res-block"><h3>五维细读</h3><div class="dim-scenes">' + DIMS.map(function(d){
+        var lv = dimLevel(s[d.k]);
+        var sc = DIM_SCENES[d.k] && DIM_SCENES[d.k][lv];
+        if(!sc) return "";
+        return '<div class="scene"><div class="scene-head"><b>'+d.cn+'</b><span>'+dimLevelCN(s[d.k])+' · '+s[d.k]+'</span></div>'
+          + '<p><span class="s-tag">日常</span>'+esc(sc.daily)+'</p>'
+          + '<p><span class="s-tag">关系</span>'+esc(sc.rel)+'</p>'
+          + '<p><span class="s-tag">工作</span>'+esc(sc.work)+'</p></div>';
+      }).join("") + '</div></div>';
+    }
+
+    var relWork = "";
+    if(top.rel || top.work){
+      relWork = '<div class="two-mini">'
+        + (top.rel ? '<div class="mini"><h4>在关系里</h4><p>'+esc(top.rel)+'</p></div>' : '')
+        + (top.work ? '<div class="mini"><h4>在工作 / 学习里</h4><p>'+esc(top.work)+'</p></div>' : '')
+        + '</div>';
+    }
+
+    var html = ''
+      + '<div class="res-eyebrow">你的精神地貌</div>'
+      + '<h2 class="res-name">'+esc(top.name)+'</h2>'
+      + '<p class="res-line">'+esc(top.line)+'</p>'
+      + '<div class="res-seen">最接近你的原型：'+esc(top.name)+' '+state.ranking[0].sim+'%'
+      +   '　·　'+esc(r2.p.name)+' '+r2.sim+'%　·　'+esc(r3.p.name)+' '+r3.sim+'%</div>'
+      + '<div class="res-top">'
+      +   '<div class="res-chips">'
+      +     '<span class="chip">最高 · '+dimName[hi]+' '+s[hi]+'</span>'
+      +     '<span class="chip">最低 · '+dimName[lo]+' '+s[lo]+'</span>'
+      +   '</div>'
+      +   '<button class="link-btn" id="againTop" type="button">重新测绘</button>'
+      + '</div>'
+      + '<div class="res-map">'
+      +   '<div class="map-card"><div class="map-cap">你的五维地形</div>'+topoSVG(s)+'</div>'
+      +   '<div class="bars">'+bars+'</div>'
+      + '</div>'
+      + '<div class="res-block">'
+      +   '<h3>你的地形</h3>'
+      +   '<p>'+esc(top.desc)+'</p>'
+      + '</div>'
+      + relWork
+      + sceneHtml
+      + '<div class="res-duo">'
+      +   '<div class="paper-card warn"><h4>容易卡住的地方</h4><p>'+esc(top.shadow)+'</p></div>'
+      +   '<div class="paper-card tip"><h4>可以试试</h4><p>'+esc(top.tip)+'</p></div>'
+      + '</div>'
+      + '<div class="res-near">并列接近：<b>'+esc(r2.p.name)+'</b> · <b>'+esc(r3.p.name)+'</b>　—— 没有人正好落在格子里，包括你。</div>'
+      + '<div class="actions">'
+      +   '<button class="btn" id="saveBtn" type="button">保存结果图</button>'
+      +   '<button class="btn ghost" id="copyBtn" type="button">复制我的链接</button>'
+      +   '<button class="btn ghost" id="againBtn" type="button">再测一次</button>'
+      + '</div>'
+      + '<p class="res-note">基于大五人格（Big Five / OCEAN）公开研究框架改写，用于自我探索与娱乐，不构成心理或医学诊断。结果只由你的浏览器计算，没有上传，也没有存储在任何服务器上。</p>';
+
+    $("resultShell").innerHTML = html;
+
+    requestAnimationFrame(function(){
+      $("resultShell").querySelectorAll(".bar-track i").forEach(function(b){ b.style.width = b.getAttribute("data-w") + "%"; });
+    });
+
+    $("saveBtn").addEventListener("click", saveImage);
+    $("copyBtn").addEventListener("click", copyLink);
+    $("againBtn").addEventListener("click", resetToLanding);
+    if($("againTop")) $("againTop").addEventListener("click", resetToLanding);
+  }
+
+  function resetToLanding(){
+    try { history.replaceState(null,"", location.pathname + location.search); } catch(e){}
+    state.idx=0; state.answers=[]; state.busy=false;
+    show("landing");
+  }
+
+  function copyLink(){
+    var url = location.href;
+    function done(){ toast("链接已复制，打开就能看到这份结果"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position="fixed"; ta.style.opacity="0";
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+        done();
+      } catch(e){ toast("复制失败，请手动复制地址栏链接"); }
+    }
+  }
+
+  /* ---------- save result as image ---------- */
+  function saveImage(){
+    var s = state.scores;
+    var top = state.ranking[0].p;
+    var W=1080, H=1440;
+    var c = document.createElement("canvas");
+    c.width=W; c.height=H;
+    var x = c.getContext("2d");
+    var serif = "'Noto Serif SC','STZhongsong','SimSun',serif";
+    var sans = "'Noto Sans SC','Microsoft YaHei',sans-serif";
+
+    // paper
+    x.fillStyle="#F6F0E4"; x.fillRect(0,0,W,H);
+    var gl = x.createRadialGradient(W*.88,H*.06,0,W*.88,H*.06,620);
+    gl.addColorStop(0,"rgba(242,193,78,.40)"); gl.addColorStop(1,"rgba(242,193,78,0)");
+    x.fillStyle=gl; x.fillRect(0,0,W,H);
+    x.fillStyle="rgba(33,29,24,.05)";
+    for(var yy=0; yy<H; yy+=6){ for(var xx=0; xx<W; xx+=6){ x.fillRect(xx,yy,2,2); } }
+    // top bar
+    var MX=76;
+    x.fillStyle="#211D18"; x.font="700 20px "+sans; x.fillText("精神地貌", MX, 92);
+    x.fillStyle="#857A68"; x.font="500 17px "+sans; x.fillText("40 道题 · 5 条连续坐标", MX+118, 92);
+    // name
+    x.fillStyle="#211D18"; x.font="900 116px "+serif;
+    x.fillText(top.name, MX-4, 232);
+    // line
+    x.fillStyle="#4B4338"; x.font="500 30px "+serif;
+    wrapText(x, top.line, MX, 296, W-MX*2, 44, 2);
+    // topo
+    drawTopo(x, W/2, 600, 190, s);
+    // bars
+    var by = 858;
+    DIMS.forEach(function(d, i){
+      var v = s[d.k];
+      var ry = by + i*66;
+      x.textAlign="left";
+      x.fillStyle="#211D18"; x.font="700 22px "+serif;
+      x.fillText(d.cn, MX, ry+8);
+      x.fillStyle="#E4572E"; x.font="900 18px "+serif;
+      x.fillText(dimLevelCN(v), MX+76, ry+8);
+      x.textAlign="right";
+      x.fillStyle="#211D18"; x.font="900 26px "+serif;
+      x.fillText(String(v), W-MX, ry+8);
+      x.textAlign="left";
+      x.fillStyle="rgba(33,29,24,.12)"; roundRect(x, MX, ry+22, W-MX*2, 12, 6); x.fill();
+      x.fillStyle=d.color; roundRect(x, MX, ry+22, (W-MX*2)*v/100, 12, 6); x.fill();
+    });
+    // divider
+    x.strokeStyle="rgba(33,29,24,.18)"; x.lineWidth=2; x.beginPath(); x.moveTo(MX, 1206); x.lineTo(W-MX, 1206); x.stroke();
+    // desc
+    x.fillStyle="#4B4338"; x.font="400 24px "+sans;
+    wrapText(x, top.desc, MX, 1250, W-MX*2, 36, 3);
+    // footer
+    x.fillStyle="#857A68"; x.font="500 18px "+sans;
+    x.fillText("精神地貌 · 把人格测成一张地形图", MX, H-52);
+
+    try {
+      var a = document.createElement("a");
+      a.download = "精神地貌-" + top.name + ".png";
+      a.href = c.toDataURL("image/png");
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast("结果图已保存");
+    } catch(e){ toast("保存失败，请长按/右键保存"); }
+  }
+
+  function roundRect(x, px, py, w, h, r){
+    r = Math.min(r, w/2, h/2);
+    x.beginPath();
+    x.moveTo(px+r, py);
+    x.arcTo(px+w, py, px+w, py+h, r);
+    x.arcTo(px+w, py+h, px, py+h, r);
+    x.arcTo(px, py+h, px, py, r);
+    x.arcTo(px, py, px+w, py, r);
+    x.closePath();
+  }
+
+  function wrapText(ctx, text, x0, y0, maxW, lineH, maxLines){
+    var chars = Array.from(String(text));
+    var line = "", y = y0, count = 0;
+    for(var i=0;i<chars.length;i++){
+      var test = line + chars[i];
+      if(ctx.measureText(test).width > maxW && line){
+        ctx.fillText(line, x0, y);
+        line = chars[i]; y += lineH; count++;
+        if(maxLines && count >= maxLines-1){ break; }
+      } else { line = test; }
+    }
+    if(line) ctx.fillText(line, x0, y);
+    return y;
+  }
+
+  function drawTopo(x, cx, cy, R, scores){
+    var sans = "'Noto Sans SC','Microsoft YaHei',sans-serif";
+    var pts = topoPts(scores, cx, cy, R);
+    // backdrop
+    x.beginPath(); x.arc(cx, cy+4, R*1.34, 0, 6.283); x.fillStyle="#FBE7C6"; x.fill();
+    // contour layers
+    [[1.28,"rgba(242,193,78,.38)"],[1.12,"rgba(238,154,75,.34)"],[1.0,"rgba(228,87,46,.24)"]].forEach(function(layer, idx){
+      var p = scalePts(pts, cx, cy, layer[0]);
+      var segs = smoothSegs(p);
+      x.beginPath(); x.moveTo(p[0][0], p[0][1]);
+      segs.forEach(function(s){ x.bezierCurveTo(s[1][0],s[1][1],s[2][0],s[2][1],s[3][0],s[3][1]); });
+      x.closePath();
+      x.fillStyle = layer[1]; x.fill();
+      x.strokeStyle = "rgba(33,29,24,"+(idx===0?'.24':'.36')+")"; x.lineWidth = 2.5; x.stroke();
+    });
+    // axes
+    for(var i=0;i<5;i++){
+      var a = -Math.PI/2 + i*2*Math.PI/5;
+      x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx+Math.cos(a)*R*0.96, cy+Math.sin(a)*R*0.96);
+      x.strokeStyle="rgba(33,29,24,.14)"; x.lineWidth=2; x.stroke();
+    }
+    // base ring dashed
+    x.save(); x.setLineDash([3,9]); x.beginPath(); x.arc(cx, cy, R, 0, 6.283);
+    x.strokeStyle="rgba(33,29,24,.26)"; x.lineWidth=2; x.stroke(); x.restore();
+    // data outline
+    var segs2 = smoothSegs(pts);
+    x.beginPath(); x.moveTo(pts[0][0], pts[0][1]);
+    segs2.forEach(function(s){ x.bezierCurveTo(s[1][0],s[1][1],s[2][0],s[2][1],s[3][0],s[3][1]); });
+    x.closePath();
+    x.fillStyle="rgba(228,87,46,.20)"; x.fill();
+    x.strokeStyle="#211D18"; x.lineWidth=4; x.lineJoin="round"; x.stroke();
+    // points + labels
+    var labels={O:"开放性",C:"秩序感",E:"能量场",A:"温度",N:"潮汐"};
+    for(var j=0;j<5;j++){
+      var p = pts[j];
+      var a2 = -Math.PI/2 + j*2*Math.PI/5;
+      var lx = cx + Math.cos(a2)*(R+46), ly = cy + Math.sin(a2)*(R+46);
+      x.beginPath(); x.arc(p[0], p[1], 9, 0, 6.283); x.fillStyle="#E4572E"; x.fill();
+      x.strokeStyle="#FFF9F0"; x.lineWidth=3.5; x.stroke();
+      x.textAlign = Math.abs(lx-cx) < 16 ? "center" : (lx > cx ? "left" : "right");
+      x.fillStyle="#211D18"; x.font="700 24px "+sans;
+      var ty = ly + (Math.sin(a2) < -0.5 ? 2 : 10);
+      x.fillText(labels[TOPO_KEYS[j]]+" "+Math.round(scores[TOPO_KEYS[j]]), lx, ty);
+    }
+    x.textAlign="left";
+  }
+
+  /* ================= BOOT ================= */
+  function boot(){
+    var m = location.hash.match(/r=(\d{1,3}),(\d{1,3}),(\d{1,3}),(\d{1,3}),(\d{1,3})/);
+    if(m){
+      var s = { O:clamp(parseInt(m[1],10),0,100), C:clamp(parseInt(m[2],10),0,100), E:clamp(parseInt(m[3],10),0,100), A:clamp(parseInt(m[4],10),0,100), N:clamp(parseInt(m[5],10),0,100) };
+      state.scores = s;
+      state.ranking = matchProto(s);
+      renderResult();
+      show("result");
+    } else {
+      show("landing");
+    }
+  }
+  boot();
+
+})();
+</script>
+</body>
+</html>
