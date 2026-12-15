@@ -7,7 +7,7 @@
 <title>玄枢 · 周易术数命理</title>
 <meta name="description" content="玄枢命理：周易六十四卦、十翼、纳甲六爻与子平八字排盘，附六十四卦白话解与逐项解读。纯本地计算，文化展示用。">
 <meta property="og:title" content="玄枢 · 周易术数命理">
-<meta property="og:description" content="六十四卦、十翼、八字排盘与六爻占筮，附白话解卦，可离线打开，也可静态托管分享。">
+<meta property="og:description" content="六十四卦、十翼、八字排盘与六爻占筮，附白话解卦，单文件纯本地离线可用。">
 <meta property="og:type" content="website">
 <style>
 /* 玄枢命理 —— 玄夜（默认）/ 宣纸 双主题：墨、朱砂、鎏金、青玉 */
@@ -510,7 +510,7 @@ footer.foot{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);fo
     <button role="tab" data-tab="liu" aria-selected="false">六爻占筮</button>
     <button role="tab" data-tab="dian" aria-selected="false">六十四卦</button>
     <button role="tab" data-tab="shiyi" aria-selected="false">易传十翼</button>
-    <button role="tab" data-tab="about" aria-selected="false">源流与托管</button>
+    <button role="tab" data-tab="about" aria-selected="false">源流与说明</button>
   </nav>
 
   <!-- 八字 -->
@@ -11163,7 +11163,6 @@ window.PLAIN = {
   }
 
   function renderAbout() {
-    var url = location.href.split('#')[0];
     $('#about-body').innerHTML =
       '<h2 class="sec">数据与算法来源</h2>' +
       '<dl>' +
@@ -11173,17 +11172,9 @@ window.PLAIN = {
       '<dt>五行量化</dt><dd>天干各 1、地支本气 1.2 / 中气 0.6 / 余气 0.3、月支 ×1.6 的简化权重；不同命理流派权重各异，此处只为给出可复算的倾向，不是唯一标准。</dd>' +
       '</dl>' +
       '<p class="hint">本页为周易术数文化展示与自娱工具：所出断语皆按古法规则推演，不构成医疗、投资、婚恋、法律等任何现实决策建议；命理之说见仁见智，请以理性看待。</p>' +
-      '<h2 class="sec">静态托管（免费公网可访问）</h2>' +
-      '<p>本页是单个 <code>index.html</code>，所有数据与脚本都已内嵌，不依赖任何后端。任选其一：</p>' +
-      '<ol class="steps">' +
-      '<li><b>GitHub Pages</b>：新建仓库 → 上传 <code>index.html</code>（可加 <code>.nojekyll</code>）→ Settings → Pages → Branch 选 <code>main</code> / 根目录 → 等 1–2 分钟，得到 <code>https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/</code>。</li>' +
-      '<li><b>Gitee Pages</b>（国内访问快）：建仓库上传 → 服务 → Gitee Pages → 部署；免费版需实名，且可能要求手动更新。</li>' +
-      '<li><b>Cloudflare Pages / Netlify / Vercel</b>：新建项目 → 连 Git 仓库或直接拖入这个文件夹 → 无构建命令、输出目录填根目录 → 自动发 HTTPS 域名。</li>' +
-      '<li><b>自己的服务器</b>：把 <code>index.html</code> 放进 Nginx 的根目录即可（示例 <code>/var/www/html/index.html</code>），无需 Node/Python。</li>' +
-      '</ol>' +
-      '<div class="copybox"><input id="about-url" readonly value="' + esc(url) + '"><button class="btn ghost" id="about-copy">复制本页地址</button></div>' +
-      '<p class="hint">提示：本页若通过本地临时隧道分享，链接随计算机休息而失效；要让别人长期打开，请用上面的静态托管。</p>';
-    $('#about-copy').addEventListener('click', function () { copyText($('#about-url').value, $('#about-copy')); });
+      '<h2 class="sec">使用提示</h2>' +
+      '<p>本页是单个 <code>index.html</code>，所有数据与脚本都已内嵌，双击即可离线使用，不依赖网络与后端。</p>' +
+      '<p class="hint">右上角「纸 / 夜」可切换宣纸与玄夜两种主题。</p>';
   }
 
   /* ---------------- 绑定 ---------------- */
