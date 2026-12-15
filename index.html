@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hym-web · 三个小工具</title>
+<meta name="description" content="塔罗占卜、精神地貌测试、玄枢周易命理，三个单文件纯前端网页。">
+<style>
+  :root{--paper:#f6f0e4;--ink:#211d18;--ink2:#4b4338;--muted:#857a68;--red:#c7431f;--line:rgba(33,29,24,.18)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
+  body{min-height:100svh;padding:max(28px,env(safe-area-inset-top)) 20px max(40px,env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+  main{max-width:680px;margin:0 auto}
+  .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--muted);margin-bottom:12px}
+  h1{font-family:"Noto Serif SC","STZhongsong","SimSun",serif;font-size:clamp(28px,7vw,40px);line-height:1.25;margin-bottom:10px}
+  .sub{color:var(--ink2);font-size:15px;line-height:1.9;max-width:46ch;margin-bottom:28px}
+  .cards{display:grid;gap:14px}
+  a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:18px 18px;background:#fffdf8;transition:border-color .18s,background .18s}
+  a.card:hover,a.card:focus-visible{border-color:var(--ink);background:#fff}
+  a.card:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .t h2{font-family:"Noto Serif SC","STZhongsong","SimSun",serif;font-size:21px;font-weight:700;letter-spacing:.04em}
+  .t .arr{color:var(--red);font-size:18px}
+  .d{font-size:13.5px;line-height:1.8;color:var(--ink2)}
+  .tag{display:inline-block;margin-top:10px;font-size:11.5px;color:var(--muted);letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  footer{margin-top:30px;font-size:12px;color:var(--muted);line-height:1.9}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">HYM · WEB</div>
+  <h1>三个小工具，<br>都在你的浏览器里运行。</h1>
+  <p class="sub">不用登录、不上传数据，也不依赖任何后台服务。全部是单文件纯前端，离线也能打开。</p>
+  <div class="cards">
+    <a class="card" href="tarot/">
+      <div class="t"><h2>月相塔罗</h2><span class="arr">→</span></div>
+      <div class="d">静心默念你想问的事，洗牌、抽牌、翻牌。78 张牌，5 种牌阵，给出牌面解读与综合建议。</div>
+      <span class="tag">塔罗占卜</span>
+    </a>
+    <a class="card" href="geo/">
+      <div class="t"><h2>精神地貌</h2><span class="arr">→</span></div>
+      <div class="d">40 道题，5 条连续坐标，16 种人格原型。画一张你此刻的精神地形，结果可保存成图或分享链接。</div>
+      <span class="tag">人格自测</span>
+    </a>
+    <a class="card" href="zhouyi/">
+      <div class="t"><h2>玄枢 · 周易术数命理</h2><span class="arr">→</span></div>
+      <div class="d">子平八字排盘、大运流年、六十甲子纳音、神煞十神，配六十四卦全文、十翼与纳甲六爻占筮，带白话解读。</div>
+      <span class="tag">周易 · 命理</span>
+    </a>
+  </div>
+  <footer>本页与三个项目均为静态网页，仅供文化娱乐与自我探索，不构成任何现实决策建议。</footer>
+</main>
+</body>
+</html>
