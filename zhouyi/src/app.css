@@ -61,6 +61,8 @@ body[data-theme="paper"]{
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;color-scheme:dark}
 body[data-theme="paper"]{color-scheme:light}
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
 body{
   margin:0;
   color:var(--ink);
@@ -77,7 +79,7 @@ body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background-image:var(--noise-url);opacity:var(--noise-op);mix-blend-mode:var(--noise-blend);
 }
-.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px 64px}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px 64px;padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
 
 /* —— 眉题 —— */
 .masthead{
@@ -171,6 +173,15 @@ p{margin:.55em 0}
 .tag.red{border-color:rgba(213,76,54,.55);color:var(--cinnabar-2)}
 .tag.jade{border-color:rgba(90,179,160,.5);color:var(--jade)}
 .tag.gold{border-color:rgba(201,163,93,.6);color:var(--gold)}
+.sub{font-family:var(--kai);font-size:15px;letter-spacing:.14em;color:var(--ink-2);margin:16px 0 8px;font-weight:600}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 4px}
+.chip-note{
+  display:inline-flex;align-items:baseline;gap:6px;font-family:var(--sans);font-size:12.5px;
+  padding:4px 10px;border:1px solid var(--line-2);border-radius:99px;background:var(--surface-2);
+  color:var(--ink);cursor:help;
+}
+.chip-note i{font-style:normal;font-size:11px;color:var(--ink-3);letter-spacing:.04em}
+.chip-note.warn{border-color:rgba(213,76,54,.55);color:var(--cinnabar-2)}
 .btn{
   appearance:none;cursor:pointer;font-family:var(--kai);font-size:16px;letter-spacing:.16em;
   padding:9px 22px;border-radius:var(--radius);
@@ -408,15 +419,16 @@ footer.foot{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);fo
 
 /* 响应式 */
 @media (max-width:760px){
-  .wrap{padding:0 14px 48px}
+  .wrap{padding:0 14px 48px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-bottom:calc(48px + env(safe-area-inset-bottom))}
   .masthead{padding:22px 0 14px;gap:11px}
   .seal{width:44px;height:44px;font-size:24px}
   .brand h1{font-size:23px;letter-spacing:.16em}
   .brand .sub{font-size:10.5px;letter-spacing:.2em}
   .masthead .meta{display:none}
   .theme-btn{font-size:12px;padding:4px 10px}
-  nav.tabs{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;-webkit-overflow-scrolling:touch}
-  nav.tabs button{padding:8px 12px 10px;font-size:15.5px;flex:0 0 auto}
+  nav.tabs{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{padding:10px 14px 12px;font-size:15.5px;flex:0 0 auto;min-height:44px}
   .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .field.wide{grid-column:span 2}
   .card{padding:16px 14px}
@@ -434,6 +446,17 @@ footer.foot{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);fo
   .plain{padding:13px 13px}
   .plain .p-img{font-size:18px}
   .plain .p-core{font-size:16px}
+  /* 触控目标不小于 44px，避免 iOS 输入框放大 */
+  button,.btn,.seg label,.yun-card,.ln,.ly,.theme-btn{min-height:44px}
+  input[type=text],input[type=number],select{font-size:16px;min-height:44px}
+  .field .chk{padding:10px 0;min-height:44px}
+  .btn{padding:10px 20px}
+  .copybox input{min-width:0;flex:1 1 100%}
+  .gua-tools{flex-wrap:wrap}
+  .gua-tools input{max-width:none;flex:1 1 100%}
+  .matrix{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .matrix button{min-height:48px}
+  .chip-note{font-size:12px}
 }
 @media print{
   body,body[data-theme="paper"],body[data-theme="night"]{

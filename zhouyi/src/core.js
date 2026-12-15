@@ -49,6 +49,178 @@
   var LIUHE = { 否: 1, 困: 1, 旅: 1, 豫: 1, 节: 1, 贲: 1, 复: 1, 泰: 1 };
   var LIUCHONG = { 乾: 1, 坤: 1, 坎: 1, 离: 1, 震: 1, 艮: 1, 巽: 1, 兑: 1, 大壮: 1, 无妄: 1 };
 
+  /* ---------- 神煞查法表（子平常用，流派略异，仅作参看） ---------- */
+  var TIANYI = { 甲: ['丑', '未'], 戊: ['丑', '未'], 庚: ['丑', '未'], 乙: ['子', '申'], 己: ['子', '申'], 丙: ['亥', '酉'], 丁: ['亥', '酉'], 壬: ['卯', '巳'], 癸: ['卯', '巳'], 辛: ['午', '寅'] };
+  var WENCHANG = { 甲: '巳', 乙: '午', 丙: '申', 戊: '申', 丁: '酉', 己: '酉', 庚: '亥', 辛: '子', 壬: '寅', 癸: '卯' };
+  var LUSHEN = { 甲: '寅', 乙: '卯', 丙: '巳', 戊: '巳', 丁: '午', 己: '午', 庚: '申', 辛: '酉', 壬: '亥', 癸: '子' };
+  var YANGREN = { 甲: '卯', 丙: '午', 戊: '午', 庚: '酉', 壬: '子' };
+  var YIMA = { 申: '寅', 子: '寅', 辰: '寅', 寅: '申', 午: '申', 戌: '申', 巳: '亥', 酉: '亥', 丑: '亥', 亥: '巳', 卯: '巳', 未: '巳' };
+  var TAOHUA = { 申: '酉', 子: '酉', 辰: '酉', 寅: '卯', 午: '卯', 戌: '卯', 巳: '午', 酉: '午', 丑: '午', 亥: '子', 卯: '子', 未: '子' };
+  var HUAGAI = { 申: '辰', 子: '辰', 辰: '辰', 寅: '戌', 午: '戌', 戌: '戌', 巳: '丑', 酉: '丑', 丑: '丑', 亥: '未', 卯: '未', 未: '未' };
+  var JIANGXING = { 申: '子', 子: '子', 辰: '子', 寅: '午', 午: '午', 戌: '午', 巳: '酉', 酉: '酉', 丑: '酉', 亥: '卯', 卯: '卯', 未: '卯' };
+  var JIESHA = { 申: '巳', 子: '巳', 辰: '巳', 寅: '亥', 午: '亥', 戌: '亥', 巳: '寅', 酉: '寅', 丑: '寅', 亥: '申', 卯: '申', 未: '申' };
+  var WANGSHEN = { 申: '亥', 子: '亥', 辰: '亥', 寅: '巳', 午: '巳', 戌: '巳', 巳: '申', 酉: '申', 丑: '申', 亥: '寅', 卯: '寅', 未: '寅' };
+  var GUCHEN = { 亥: '寅', 子: '寅', 丑: '寅', 寅: '巳', 卯: '巳', 辰: '巳', 巳: '申', 午: '申', 未: '申', 申: '亥', 酉: '亥', 戌: '亥' };
+  var GUASU = { 亥: '戌', 子: '戌', 丑: '戌', 寅: '丑', 卯: '丑', 辰: '丑', 巳: '辰', 午: '辰', 未: '辰', 申: '未', 酉: '未', 戌: '未' };
+
+  /* ---------- 干支刑冲合害 ---------- */
+  var ZHI_HE = { 子: '丑', 丑: '子', 寅: '亥', 亥: '寅', 卯: '戌', 戌: '卯', 辰: '酉', 酉: '辰', 巳: '申', 申: '巳', 午: '未', 未: '午' };
+  var ZHI_CHONG = { 子: '午', 午: '子', 丑: '未', 未: '丑', 寅: '申', 申: '寅', 卯: '酉', 酉: '卯', 辰: '戌', 戌: '辰', 巳: '亥', 亥: '巳' };
+  var ZHI_HAI = { 子: '未', 未: '子', 丑: '午', 午: '丑', 寅: '巳', 巳: '寅', 卯: '辰', 辰: '卯', 申: '亥', 亥: '申', 酉: '戌', 戌: '酉' };
+  var ZHI_XING = { 子: ['卯'], 卯: ['子'], 寅: ['巳', '申'], 巳: ['寅', '申'], 申: ['寅', '巳'], 丑: ['戌', '未'], 戌: ['丑', '未'], 未: ['丑', '戌'], 辰: ['辰'], 午: ['午'], 酉: ['酉'], 亥: ['亥'] };
+  var GAN_HE = { 甲: '己', 己: '甲', 乙: '庚', 庚: '乙', 丙: '辛', 辛: '丙', 丁: '壬', 壬: '丁', 戊: '癸', 癸: '戊' };
+  var GAN_CHONG = { 甲: '庚', 庚: '甲', 乙: '辛', 辛: '乙', 丙: '壬', 壬: '丙', 丁: '癸', 癸: '丁' };
+  var SANHE = [['申', '子', '辰', '水'], ['亥', '卯', '未', '木'], ['寅', '午', '戌', '火'], ['巳', '酉', '丑', '金']];
+  var SANHUI = [['寅', '卯', '辰', '木'], ['巳', '午', '未', '火'], ['申', '酉', '戌', '金'], ['亥', '子', '丑', '水']];
+
+  /* ---------- 六十甲子纳音 ---------- */
+  var NAYIN_LIST = ['海中金', '炉中火', '大林木', '路旁土', '剑锋金', '山头火', '涧下水', '城头土', '白蜡金', '杨柳木',
+    '泉中水', '屋上土', '霹雳火', '松柏木', '长流水', '沙中金', '山下火', '平地木', '壁上土', '金箔金',
+    '覆灯火', '天河水', '大驿土', '钗钏金', '桑柘木', '大溪水', '沙中土', '天上火', '石榴木', '大海水'];
+  function nayinOf(gz) {
+    if (!gz || gz.length < 2) return '';
+    var gi = GAN.indexOf(gz.charAt(0)), zi = ZHI.indexOf(gz.charAt(1));
+    if (gi < 0 || zi < 0) return '';
+    for (var n = 0; n < 60; n++) {
+      if (n % 10 === gi && n % 12 === zi) return NAYIN_LIST[Math.floor(n / 2)];
+    }
+    return '';
+  }
+
+  /* ---------- 十二长生含义（子平取象，仅作参看） ---------- */
+  var CHANGSHENG_NOTE = {
+    长生: '如初生之苗，生机渐长，多得扶助，宜起步积累。',
+    沐浴: '如人初浴，形气未定，主变化与情缘，宜守分寸。',
+    冠带: '渐成气候，重名分与规矩，宜进修立身。',
+    临官: '气壮得位，自立自强，能任事担责。',
+    帝旺: '气极而盛，锋芒外露，宜防亢极。',
+    衰: '盛后转衰，宜守成收敛，不宜再扩。',
+    病: '气力不足，宜静养调护，忌过度耗神。',
+    死: '生机微弱，旧事将终，宜总结与转换。',
+    墓: '收藏入库，主积蓄与保守，宜藏不宜露。',
+    绝: '绝处逢生，宜破旧立新，重新起手。',
+    胎: '初孕含藏，机会在酝酿，宜积蓄待时。',
+    养: '培元蓄势，宜耐心准备，不宜急进。'
+  };
+
+  /* ---------- 神煞（子平常用查法；流派略有出入，仅作参看） ---------- */
+  function shenshaOf(dayGan, yearZhi, dayZhi, dayKong, zhis) {
+    var res = [], seen = {};
+    var posLabel = ['年支', '月支', '日支', '时支'];
+    function add(name, targets, basis, note) {
+      if (seen[name] || !targets || !targets.length) return;
+      var hits = [];
+      zhis.forEach(function (z, i) {
+        if (targets.indexOf(z) >= 0) hits.push({ label: posLabel[i], zhi: z });
+      });
+      if (hits.length) {
+        seen[name] = 1;
+        res.push({ name: name, basis: basis, note: note, hits: hits, targets: targets });
+      }
+    }
+    function tg(map, y, d) {
+      var t = [];
+      if (map[y] && t.indexOf(map[y]) < 0) t.push(map[y]);
+      if (map[d] && t.indexOf(map[d]) < 0) t.push(map[d]);
+      return t;
+    }
+    add('天乙贵人', TIANYI[dayGan] || [], '以日干' + dayGan + '查：' + (TIANYI[dayGan] || []).join('、'), '命中最吉之神，主多得贵人扶助、逢难得人搭手。');
+    add('文昌贵人', WENCHANG[dayGan] ? [WENCHANG[dayGan]] : [], '以日干' + dayGan + '查：' + WENCHANG[dayGan], '主聪慧、好学、文名，利于读书考试与文字之事。');
+    add('禄神', LUSHEN[dayGan] ? [LUSHEN[dayGan]] : [], '以日干' + dayGan + '查：' + LUSHEN[dayGan], '主衣禄、身体、自立之本；身弱遇禄为助，身旺则嫌夺财。');
+    if (YANGREN[dayGan]) add('羊刃', [YANGREN[dayGan]], '以阳干日主' + dayGan + '查：' + YANGREN[dayGan], '气刚而锐，主决断威权；身旺宜有制，常见于军人、刀剑、外科一类。');
+    add('驿马', tg(YIMA, yearZhi, dayZhi), '以年支' + yearZhi + '、日支' + dayZhi + '查三合局：' + (tg(YIMA, yearZhi, dayZhi).join('、') || '—'), '主走动、迁移、出行、变动；旺则奔忙有成，多动少静。');
+    add('桃花', tg(TAOHUA, yearZhi, dayZhi), '以年支' + yearZhi + '、日支' + dayZhi + '查：' + (tg(TAOHUA, yearZhi, dayZhi).join('、') || '—'), '主容貌、人缘、异性缘；得用则秀气，失制则易生情扰。');
+    add('华盖', tg(HUAGAI, yearZhi, dayZhi), '以年支' + yearZhi + '、日支' + dayZhi + '查：' + (tg(HUAGAI, yearZhi, dayZhi).join('、') || '—'), '主孤高、清雅、宗教艺术缘；喜静思，宜专精一艺。');
+    add('将星', tg(JIANGXING, yearZhi, dayZhi), '以年支' + yearZhi + '、日支' + dayZhi + '查：' + (tg(JIANGXING, yearZhi, dayZhi).join('、') || '—'), '主统御、决断、居中之位，多得人服从。');
+    add('劫煞', tg(JIESHA, yearZhi, dayZhi), '以年支' + yearZhi + '、日支' + dayZhi + '查：' + (tg(JIESHA, yearZhi, dayZhi).join('、') || '—'), '主意外、耗损、竞争，逢之宜谨慎财务与出行。');
+    add('亡神', tg(WANGSHEN, yearZhi, dayZhi), '以年支' + yearZhi + '、日支' + dayZhi + '查：' + (tg(WANGSHEN, yearZhi, dayZhi).join('、') || '—'), '主思虑深沉、机谋，失制则多忧疑内耗。');
+    add('孤辰', GUCHEN[yearZhi] ? [GUCHEN[yearZhi]] : [], '以年支' + yearZhi + '查：' + GUCHEN[yearZhi], '主孤僻独行、易离群；宜主动经营亲近关系。');
+    add('寡宿', GUASU[yearZhi] ? [GUASU[yearZhi]] : [], '以年支' + yearZhi + '查：' + GUASU[yearZhi], '与孤辰同义，主寡合、清冷；独处可得静，久处易生隔。');
+    /* 红鸾、天喜：以年支查 */
+    var ziIdx = ZHI.indexOf(yearZhi);
+    if (ziIdx >= 0) {
+      var hongluan = ZHI[(3 - ziIdx + 12) % 12];
+      var tianxi = ZHI[(ZHI.indexOf(hongluan) + 6) % 12];
+      add('红鸾', [hongluan], '以年支' + yearZhi + '查：' + hongluan, '主婚恋、喜庆之缘，见之主情事动。');
+      add('天喜', [tianxi], '以年支' + yearZhi + '查：' + tianxi, '主喜事、添丁、庆贺，性多开朗。');
+    }
+    if (dayKong && dayKong.length >= 2) {
+      add('空亡', [dayKong.charAt(0), dayKong.charAt(1)], '以日柱旬空' + dayKong + '查四支', '逢空主减力、虚而不实，事多变动或先难后易。');
+    }
+    return res;
+  }
+
+  /* ---------- 干支刑冲合害 ---------- */
+  function relationsOf(pillars) {
+    var res = [];
+    var labels = ['年', '月', '日', '时'];
+    var gans = pillars.map(function (p) { return p.gan; });
+    var zhis = pillars.map(function (p) { return p.zhi; });
+    var i, j;
+    for (i = 0; i < 4; i++) for (j = i + 1; j < 4; j++) {
+      var ga = gans[i], gb = gans[j], za = zhis[i], zb = zhis[j];
+      if (GAN_HE[ga] === gb) res.push({ type: '天干五合', a: labels[i] + '干' + ga, b: labels[j] + '干' + gb, text: labels[i] + '干' + ga + '与' + labels[j] + '干' + gb + '相合（' + ga + gb + '合），两干情意相牵，主合作、牵绊或羁留。' });
+      if (GAN_CHONG[ga] === gb) res.push({ type: '天干相冲', a: labels[i] + '干' + ga, b: labels[j] + '干' + gb, text: labels[i] + '干' + ga + '与' + labels[j] + '干' + gb + '相冲，主直接顶撞、变动与分离。' });
+      if (ZHI_HE[za] === zb) res.push({ type: '地支六合', a: labels[i] + '支' + za, b: labels[j] + '支' + zb, text: labels[i] + '支' + za + '与' + labels[j] + '支' + zb + '六合，情意相合，主亲近、联合、羁绊。' });
+      if (ZHI_CHONG[za] === zb) res.push({ type: '地支六冲', a: labels[i] + '支' + za, b: labels[j] + '支' + zb, text: labels[i] + '支' + za + '与' + labels[j] + '支' + zb + '相冲，主变动、冲散、迁移与对立。' });
+      if (ZHI_HAI[za] === zb) res.push({ type: '地支六害', a: labels[i] + '支' + za, b: labels[j] + '支' + zb, text: labels[i] + '支' + za + '与' + labels[j] + '支' + zb + '相害（穿），主暗中损耗、误会与阻隔。' });
+      if ((ZHI_XING[za] || []).indexOf(zb) >= 0 || (ZHI_XING[zb] || []).indexOf(za) >= 0) {
+        res.push({ type: '地支相刑', a: labels[i] + '支' + za, b: labels[j] + '支' + zb, text: labels[i] + '支' + za + '与' + labels[j] + '支' + zb + '相刑，主内部摩擦、约束、往复纠缠；' + (za === zb ? '为自刑，多因自我纠结。' : '宜察其生于何宫。') });
+      }
+    }
+    SANHE.forEach(function (g) {
+      if (zhis.indexOf(g[0]) >= 0 && zhis.indexOf(g[1]) >= 0 && zhis.indexOf(g[2]) >= 0) {
+        res.push({ type: '三合局', a: g[0] + g[1] + g[2], b: g[3] + '局', text: '四支中见 ' + g[0] + g[1] + g[2] + '，成三合' + g[3] + '局，合气专一，主成势、聚力。' });
+      }
+    });
+    SANHUI.forEach(function (g) {
+      if (zhis.indexOf(g[0]) >= 0 && zhis.indexOf(g[1]) >= 0 && zhis.indexOf(g[2]) >= 0) {
+        res.push({ type: '三会局', a: g[0] + g[1] + g[2], b: g[3] + '方', text: '四支中见 ' + g[0] + g[1] + g[2] + '，成三会' + g[3] + '方，同气成方，力量最专。' });
+      }
+    });
+    return res;
+  }
+
+  /* ---------- 十神断语（后人总结的常见说法） ---------- */
+  var SS_NOTE = {
+    比肩: '同辈、伙伴、竞争；身弱得助，身旺则分财。',
+    劫财: '亲友、合作、争夺；易有花费与借贷。',
+    食神: '才艺、表达、口福；气顺则安，宜以专长立身。',
+    伤官: '聪慧外露、敢言敢变；易生口舌与变动。',
+    偏财: '流动之财、交际；宜量力而行。',
+    正财: '正职收入、务实经营；重信守成。',
+    七杀: '压力、竞争、变动；有制则成权，无制则耗。',
+    正官: '责任、职位、名誉；守法持正者宜。',
+    偏印: '偏才、思虑、学艺；宜专一而防孤。',
+    正印: '学业、文书、庇荫；得贵人扶持。'
+  };
+
+  /* ---------- 十干体象（《滴天髓》，通行本，仅作参看） ---------- */
+  var SHIGAN_VERSE = {
+    甲: '甲木参天，脱胎要火。春不容金，秋不容土。火炽乘龙，水宕骑虎。地润天和，植立千古。',
+    乙: '乙木虽柔，刲羊解牛。怀丁抱丙，跨凤乘猴。虚湿之地，骑马亦忧。藤萝系甲，可春可秋。',
+    丙: '丙火猛烈，欺霜侮雪。能煅庚金，逢辛反怯。土众成慈，水猖显节。虎马犬乡，甲来成灭。',
+    丁: '丁火柔中，内性昭融。抱乙而孝，合壬而忠。旺而不烈，衰而不穷。如有嫡母，可秋可冬。',
+    戊: '戊土固重，既中且正。静翕动辟，万物司命。水润物生，火燥物病。若在艮坤，怕冲宜静。',
+    己: '己土卑湿，中正蓄藏。不愁木盛，不畏水狂。火少火晦，金多金光。若要物旺，宜助宜帮。',
+    庚: '庚金带煞，刚健为最。得水而清，得火而锐。土润则生，土干则脆。能赢甲兄，输于乙妹。',
+    辛: '辛金软弱，温润而清。畏土之叠，乐水之盈。能扶社稷，能救生灵。热则喜母，寒则喜丁。',
+    壬: '壬水通河，能泄金气。刚中之德，周流不滞。通根透癸，冲天奔地。化则有情，从则相济。',
+    癸: '癸水至弱，达于天津。得龙而运，功化斯神。不愁火土，不论庚辛。合戊见火，化象斯真。'
+  };
+  var SHIGAN_SHORT = {
+    甲: '参天大树，正直向上，喜火泄秀、喜土培根',
+    乙: '藤萝花草，柔韧曲成，善借势而进',
+    丙: '太阳之火，光明外向，慷慨热情',
+    丁: '灯烛之火，内敛细致，重情守礼',
+    戊: '城墙厚土，稳重可靠，重信守诺',
+    己: '田园之土，包容蓄养，务实细腻',
+    庚: '顽铁之金，刚健果决，重义气',
+    辛: '珠玉之金，温润清秀，重品位',
+    壬: '江河之水，豁达流动，志向远大',
+    癸: '雨露之水，安静敏锐，心思细密'
+  };
+
   /* ---------- 基础 ---------- */
   function ganPolarity(g) { return GAN.indexOf(g) % 2 === 0 ? '阳' : '阴'; }
   function zhiPolarity(z) { return ZHI.indexOf(z) % 2 === 0 ? '阳' : '阴'; }
@@ -243,6 +415,8 @@
     out.nayin = { day: pillars[2].nayin, year: pillars[0].nayin, month: pillars[1].nayin, time: pillars[3].nayin };
     out.zhu = { taiYuan: taiYuan, taiYuanNaYin: ec.getTaiYuanNaYin(), mingGong: mingGong, mingGongNaYin: ec.getMingGongNaYin(), shenGong: shenGong, shenGongNaYin: ec.getShenGongNaYin(), taiXi: taiXi };
     out.kong = { day: pillars[2].kong, year: pillars[0].kong };
+    out.shensha = shenshaOf(dayGan, pillars[0].zhi, pillars[2].zhi, pillars[2].kong, pillars.map(function (p) { return p.zhi; }));
+    out.relations = relationsOf(pillars);
     out.jie = { prev: safeJie(lunar.getPrevJie()), next: safeJie(lunar.getNextJie()) };
     out.xunKong = lunar.getDayXunKong ? lunar.getDayXunKong() : '';
     void detail; void zhiW;
@@ -493,6 +667,51 @@
         (b.ssCount['比肩'] || b.ssCount['劫财'] ? '比劫主同辈与竞争，助身亦分财。' : '')
       ]
     });
+    /* 十神断语：逐类给一句白话 */
+    var ssNotes = Object.keys(b.ssCount).filter(function (k) { return b.ssCount[k] > 0 && SS_NOTE[k]; })
+      .map(function (k) { return k + '（' + b.ssCount[k] + '）：' + SS_NOTE[k]; });
+    if (ssNotes.length) out[out.length - 1].p.push('十神取象：' + ssNotes.join(' '));
+
+    /* 日主体象 */
+    if (SHIGAN_VERSE[b.dayGan] || SHIGAN_SHORT[b.dayGan]) {
+      out.push({
+        h: '日主体象 · ' + b.dayGan + b.dayWx,
+        p: [
+          (SHIGAN_SHORT[b.dayGan] ? '简象：' + SHIGAN_SHORT[b.dayGan] + '。' : '') +
+          (SHIGAN_VERSE[b.dayGan] ? '《滴天髓》十干体象：' + SHIGAN_VERSE[b.dayGan] : ''),
+          '四柱十二长生：' + p.map(function (x, i) { return x.label + x.gz + '坐' + x.dishi; }).join('，') +
+          '。各长生之象——' + p.map(function (x) { return x.dishi + (CHANGSHENG_NOTE[x.dishi] ? '：' + CHANGSHENG_NOTE[x.dishi] : ''); }).join(' ')
+        ]
+      });
+    }
+
+    /* 神煞 */
+    if (b.shensha && b.shensha.length) {
+      out.push({
+        h: '神煞参看（子平常用查法）',
+        p: b.shensha.map(function (s) {
+          return s.name + '：见' + s.hits.map(function (h) { return h.label + h.zhi; }).join('、') + '（' + s.basis + '）。' + s.note;
+        }),
+      });
+    }
+
+    /* 干支刑冲合害 */
+    out.push({
+      h: '干支关系 · 刑冲合害',
+      p: b.relations && b.relations.length
+        ? b.relations.map(function (r) { return '【' + r.type + '】' + r.text; })
+        : ['四柱之间未见明显的天干五合/相冲、地支六合/六冲/六害/相刑、三合局或三会局。原局较静，须看大运流年引动。']
+    });
+
+    /* 纳音 */
+    out.push({
+      h: '纳音与宫位',
+      p: [
+        '四柱纳音：' + p.map(function (x) { return x.label + x.gz + ' · ' + x.nayin; }).join('，') + '。',
+        '胎元 ' + b.zhu.taiYuan + '（' + b.zhu.taiYuanNaYin + '）、命宫 ' + b.zhu.mingGong + '（' + b.zhu.mingGongNaYin + '）、身宫 ' + b.zhu.shenGong + '（' + b.zhu.shenGongNaYin + '）' + (b.zhu.taiXi ? '、胎息 ' + b.zhu.taiXi : '') + '。',
+        '空亡：日柱旬空 ' + b.kong.day + '，年柱旬空 ' + b.kong.year + '。'
+      ]
+    });
     out.push({
       h: '宜忌参看（传统说法）',
       p: [
@@ -520,6 +739,8 @@
     buildPalaceIndex: buildPalaceIndex, hexByCode: hexByCode, hexByFull: hexByFull,
     guaInfo: guaInfo, liuqinByWx: liuqinByWx, liushen: liushen, tossCoins: tossCoins,
     guaFromYao: guaFromYao, yongShenNote: yongShenNote, matrixData: matrixData,
+    shenshaOf: shenshaOf, relationsOf: relationsOf, nayinOf: nayinOf,
+    SS_NOTE: SS_NOTE, SHIGAN_VERSE: SHIGAN_VERSE, SHIGAN_SHORT: SHIGAN_SHORT, CHANGSHENG_NOTE: CHANGSHENG_NOTE,
     wangxiang: wangxiang, safeJie: safeJie, liunianOf: liunianOf
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;

@@ -201,6 +201,20 @@
     ];
     var kv = '<div class="kv">' + meta.map(function (m) { return '<div><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('') + '</div>';
 
+    /* 神煞与刑冲合害速览 */
+    var ssChips = (b.shensha || []).map(function (s) {
+      return '<span class="chip-note" title="' + esc(s.note) + '">' + esc(s.name) + '<i>' + esc(s.hits.map(function (h) { return h.label + h.zhi; }).join('·')) + '</i></span>';
+    }).join('');
+    var ssBox = ssChips
+      ? '<h3 class="sub">神煞</h3><div class="chip-row">' + ssChips + '</div>'
+      : '<h3 class="sub">神煞</h3><p class="hint">按子平常用查法，本命四支未命中主要神煞。</p>';
+    var relChips = (b.relations || []).map(function (r) {
+      return '<span class="chip-note ' + (r.type.indexOf('冲') >= 0 || r.type.indexOf('刑') >= 0 || r.type.indexOf('害') >= 0 ? 'warn' : '') + '" title="' + esc(r.text) + '">' + esc(r.type) + '<i>' + esc(r.a + '·' + r.b) + '</i></span>';
+    }).join('');
+    var relBox = '<h3 class="sub">刑冲合害</h3>' + (relChips
+      ? '<div class="chip-row">' + relChips + '</div>'
+      : '<p class="hint">四柱之间未见明显的合冲刑害，原局较静，看大运流年引动。</p>');
+
     /* 解读 */
     var rd = C.readingText(b).map(function (sec) {
       return '<h3>' + esc(sec.h) + '</h3>' + sec.p.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
@@ -222,7 +236,7 @@
       '<section class="card ruled">' + head + tbl +
         '<div class="chart-sub" style="margin-top:14px">五行力量（本工具简化量化）</div>' + wx +
       '</section>' +
-      '<section class="card ruled"><h2 class="sec">命局参看 <small>子平法</small></h2>' + kv + '<hr class="sep"><div class="reading">' + rd + '</div></section>' +
+      '<section class="card ruled"><h2 class="sec">命局参看 <small>子平法</small></h2>' + kv + ssBox + relBox + '<hr class="sep"><div class="reading">' + rd + '</div></section>' +
       '<section class="card ruled"><h2 class="sec">大运流年 <small>' + (b.yun.forward ? '顺排' : '逆排') + ' · 出生后 ' + b.yun.startYear + ' 年 ' + b.yun.startMonth + ' 月 ' + b.yun.startDay + ' 日 ' + b.yun.startHour + ' 时起运（约 ' + esc(String(b.yun.startSolar).slice(0, 16)) + '）</small></h2>' +
         strip + '<div id="lny-box"></div></section>' +
       '<div class="actions"><button class="btn ghost" id="btn-copy">复制命盘摘要</button>' +
